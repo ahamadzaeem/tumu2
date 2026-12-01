@@ -767,7 +767,7 @@ export default function FranchisePage() {
 
             <div className="pt-8">
               <a
-                href="#form"
+                href="mailto:Franchise@tumuofficial.com?subject=Request%20for%20Full%20Financial%20Report%20%26%20Franchise%20Investment%20Profile"
                 className="inline-flex items-center gap-2 px-6 sm:px-8 py-3.5 rounded-full bg-[#DB3E59] hover:bg-[#D81F51] text-white text-xs sm:text-sm font-black uppercase tracking-wide transition-all shadow-md hover:shadow-lg active:scale-95"
               >
                 REQUEST THE FULL FINANCIAL REPORT AND DETAILED FRANCHISE INVESTMENT PROFILE BY CLICKING THE LINK BELOW →
