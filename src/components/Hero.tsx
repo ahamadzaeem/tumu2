@@ -54,7 +54,7 @@ export default function Hero() {
               {(hero.eyebrow || "").split("\n").map((line: string, i: number) => (
                 <span
                   key={i}
-                  className={`block ${line.toLowerCase().includes("japan") ? "font-subhead tracking-normal" : ""}`}
+                  className={`block ${line.toLowerCase().includes("japan") ? "font-subhead tracking-normal my-3 sm:my-4" : ""}`}
                 >
                   {line}
                 </span>
