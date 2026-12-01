@@ -542,8 +542,8 @@ export default function LocationsClient() {
             CAN&apos;T FIND A STORE IN YOUR CITY YET?
           </h2>
 
-          <p className="text-white/80 font-medium text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
-            Partner with us to launch the next iconic TUMU boutique in your region, or book our catering team for private celebrations.
+          <p className="text-white/80 font-medium text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed uppercase">
+            BRING TUMU TO YOUR REGION OR MAKE YOUR CELEBRATIONS SWEETER WITH OUR CATERING EXPERIENCE
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
