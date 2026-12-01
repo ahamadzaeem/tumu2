@@ -26,6 +26,7 @@ import {
 
 export default function LocationsClient() {
   const [locations, setLocations] = useState<StoreLocation[]>(DEFAULT_LOCATIONS);
+  const [selectedCountry, setSelectedCountry] = useState<string>(DEFAULT_LOCATIONS[0]?.country || "UAE");
   const [activeLocationId, setActiveLocationId] = useState<string>(DEFAULT_LOCATIONS[0].id);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [content, setContent] = useState(getSiteContent());
@@ -48,6 +49,7 @@ export default function LocationsClient() {
         const data = await fetchLocations();
         if (isMounted && data && data.length > 0) {
           setLocations(data);
+          setSelectedCountry(data[0].country || "UAE");
           setActiveLocationId(data[0].id);
         }
       } catch (err) {
@@ -62,8 +64,26 @@ export default function LocationsClient() {
     };
   }, []);
 
+  const countries = Array.from(
+    new Set(locations.map((l) => l.country || "UAE"))
+  );
+
+  const filteredLocations = locations.filter(
+    (l) => (l.country || "UAE") === selectedCountry
+  );
+
+  const handleCountryChange = (country: string) => {
+    setSelectedCountry(country);
+    const firstInCountry = locations.find((l) => (l.country || "UAE") === country);
+    if (firstInCountry) {
+      setActiveLocationId(firstInCountry.id);
+    }
+  };
+
   const activeLocation =
-    locations.find((l) => l.id === activeLocationId) || locations[0];
+    filteredLocations.find((l) => l.id === activeLocationId) ||
+    filteredLocations[0] ||
+    locations[0];
 
   const scrollToLocator = () => {
     const el = document.getElementById("store-locator-section");
@@ -144,160 +164,115 @@ export default function LocationsClient() {
       </section>
 
       {/* ─── SECTION 2: INTERACTIVE STORE LOCATOR & GOOGLE MAPS ─── */}
-      <section id="store-locator-section" className="relative w-full py-12 sm:py-16 bg-[#FAF4E7] border-b border-[#162B3A]/5">
-        <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20">
+      <section id="store-locator-section" className="relative w-full py-14 sm:py-20 bg-[#FAF4E7] border-b border-[#162B3A]/5">
+        <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-16">
           
-          {/* Two Column Layout: Store List (Left) & Google Maps View (Right) */}
+          {/* Header & Country Selector (PappaRoti-inspired clean layout) */}
+          <div className="mb-8 sm:mb-10">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-[#162B3A] tracking-tight mb-5">
+              Find a TUMU near you.
+            </h2>
+
+            {/* Country Selector Tabs with Bottom Divider */}
+            <div className="flex flex-wrap items-center gap-6 border-b border-[#162B3A]/20 pb-3">
+              {countries.map((country) => {
+                const isActiveCountry = country === selectedCountry;
+                const count = locations.filter((l) => (l.country || "UAE") === country).length;
+                return (
+                  <button
+                    key={country}
+                    type="button"
+                    onClick={() => handleCountryChange(country)}
+                    className={`relative pb-1 text-base sm:text-lg font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                      isActiveCountry
+                        ? "text-[#DB3E59]"
+                        : "text-[#162B3A]/60 hover:text-[#162B3A]"
+                    }`}
+                  >
+                    <span>{country}</span>
+                    <span className="ml-1.5 text-xs font-semibold opacity-70">({count})</span>
+                    {isActiveCountry && (
+                      <motion.div
+                        layoutId="countryUnderline"
+                        className="absolute left-0 right-0 -bottom-[13px] h-[3px] bg-[#DB3E59] rounded-full"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Two Column Layout: Scrollable Outlet List (Left) & Google Maps View (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             
-            {/* Left Column: Location Cards */}
-            <div className="lg:col-span-5 flex flex-col gap-4 max-h-[820px] overflow-y-auto pr-2 no-scrollbar">
-              <div className="flex items-center justify-between px-2 mb-1">
-                <span className="text-xs font-black uppercase tracking-wider text-[#162B3A]/60">
-                  {locations.length} {locations.length === 1 ? "Outlet" : "Outlets"} in India
-                </span>
-                <span className="text-xs font-semibold text-[#DB3E59]">
-                  Tap a store to view map
-                </span>
-              </div>
-
-              {locations.length === 0 ? (
-                <div className="p-10 text-center bg-white rounded-3xl border border-black/5 text-[#162B3A]/70 font-semibold shadow-sm">
-                  <Store className="w-10 h-10 text-[#DB3E59] mx-auto mb-3 opacity-60" />
-                  <p className="text-base font-bold text-[#162B3A] mb-1">No outlets available</p>
-                </div>
-              ) : (
-                locations.map((loc) => {
-                  const isSelected = activeLocation?.id === loc.id;
-                  return (
-                    <motion.div
-                      key={loc.id}
-                      layout
-                      onClick={() => setActiveLocationId(loc.id)}
-                      className={`p-6 sm:p-7 rounded-3xl cursor-pointer transition-all duration-300 border relative ${
-                        isSelected
-                          ? "bg-[#162B3A] text-white border-[#162B3A] shadow-xl scale-[1.01]"
-                          : "bg-white text-[#162B3A] border-black/5 hover:border-[#DB3E59]/40 hover:shadow-md"
-                      }`}
-                    >
-                      {/* Top Badges */}
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span
-                          className={`px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider ${
-                            isSelected
-                              ? "bg-white/15 text-white"
-                              : "bg-[#162B3A]/5 text-[#162B3A]"
-                          }`}
-                        >
-                          {loc.city} &bull; {loc.country || "UAE"}
-                        </span>
-                        
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                          <span
-                            className={`text-[11px] font-bold uppercase tracking-wider ${
-                              isSelected ? "text-emerald-300" : "text-emerald-600"
-                            }`}
-                          >
-                            Open Today
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Store Title */}
-                      <h3
-                        className={`text-xl sm:text-2xl font-black uppercase tracking-tight mb-2 ${
-                          isSelected ? "text-white" : "text-[#162B3A]"
+            {/* Left Column: Clean Scrollable Outlet List */}
+            <div className="lg:col-span-5">
+              <div className="max-h-[420px] sm:max-h-[460px] overflow-y-auto pr-3 space-y-1.5">
+                {filteredLocations.length === 0 ? (
+                  <div className="p-8 text-center bg-white/70 rounded-2xl border border-[#162B3A]/10 text-[#162B3A]/70 font-semibold">
+                    <Store className="w-8 h-8 text-[#DB3E59] mx-auto mb-2 opacity-60" />
+                    <p className="text-sm font-bold text-[#162B3A]">No outlets available in {selectedCountry}</p>
+                  </div>
+                ) : (
+                  filteredLocations.map((loc) => {
+                    const isSelected = activeLocation?.id === loc.id;
+                    return (
+                      <button
+                        key={loc.id}
+                        type="button"
+                        onClick={() => setActiveLocationId(loc.id)}
+                        className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-200 flex items-start justify-between gap-3 cursor-pointer ${
+                          isSelected
+                            ? "bg-[#162B3A] text-white shadow-md"
+                            : "bg-transparent text-[#162B3A]/80 hover:bg-white/80 hover:text-[#162B3A]"
                         }`}
                       >
-                        {loc.name}
-                      </h3>
-
-                      {/* Address */}
-                      <div className="flex items-start gap-2.5 mb-3">
-                        <MapPin
-                          className={`w-4 h-4 shrink-0 mt-1 ${
-                            isSelected ? "text-[#FF758F]" : "text-[#DB3E59]"
-                          }`}
-                        />
-                        <p
-                          className={`text-xs sm:text-sm font-medium leading-relaxed ${
-                            isSelected ? "text-white/80" : "text-[#162B3A]/70"
-                          }`}
-                        >
-                          {loc.address}
-                        </p>
-                      </div>
-
-                      {/* Working Hours */}
-                      {(loc.hours || loc.opening_hours) && (
-                        <div className="flex items-center gap-2.5 mb-2">
-                          <Clock
-                            className={`w-4 h-4 shrink-0 ${
-                              isSelected ? "text-[#FF758F]" : "text-[#DB3E59]"
-                            }`}
-                          />
-                          <p
-                            className={`text-xs font-semibold ${
-                              isSelected ? "text-white/90" : "text-[#162B3A]/80"
-                            }`}
-                          >
-                            {loc.hours || loc.opening_hours}
+                        <div className="min-w-0">
+                          <span className={`block text-base sm:text-lg font-bold tracking-tight truncate ${isSelected ? "text-white" : "text-[#162B3A]"}`}>
+                            {loc.name}
+                          </span>
+                          <p className={`text-xs mt-0.5 truncate ${isSelected ? "text-white/75" : "text-[#162B3A]/60"}`}>
+                            {loc.city} &bull; {loc.address}
                           </p>
                         </div>
-                      )}
+                        <MapPin className={`w-4 h-4 shrink-0 mt-1 ${isSelected ? "text-[#FF758F]" : "text-[#DB3E59]/70"}`} />
+                      </button>
+                    );
+                  })
+                )}
+              </div>
 
-                      {/* Phone */}
-                      {loc.phone && (
-                        <div className="flex items-center gap-2.5 mb-5">
-                          <Phone
-                            className={`w-4 h-4 shrink-0 ${
-                              isSelected ? "text-[#FF758F]" : "text-[#DB3E59]"
-                            }`}
-                          />
-                          <a
-                            href={`tel:${loc.phone}`}
-                            onClick={(e) => e.stopPropagation()}
-                            className={`text-xs font-semibold hover:underline ${
-                              isSelected ? "text-white/90" : "text-[#162B3A]/80"
-                            }`}
-                          >
-                            {loc.phone}
-                          </a>
-                        </div>
-                      )}
-
-                      {/* Actions */}
-                      <div className="flex items-center gap-3 pt-4 border-t border-white/10 mt-2">
-                        <a
-                          href={loc.google_maps_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
-                            isSelected
-                              ? "bg-[#DB3E59] text-white hover:bg-[#D81F51] shadow-md"
-                              : "bg-[#162B3A] text-white hover:bg-[#DB3E59]"
-                          }`}
-                        >
-                          <Navigation className="w-3.5 h-3.5 fill-current" />
-                          <span>Navigate in Maps</span>
-                        </a>
-
-                        <button
-                          onClick={() => setActiveLocationId(loc.id)}
-                          className={`px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                            isSelected
-                              ? "bg-white/10 text-white hover:bg-white/20"
-                              : "bg-[#162B3A]/5 text-[#162B3A] hover:bg-[#162B3A]/10"
-                          }`}
-                        >
-                          Select
-                        </button>
-                      </div>
-                    </motion.div>
-                  );
-                })
+              {/* Selected Outlet Quick Details */}
+              {activeLocation && (
+                <div className="mt-5 p-5 rounded-2xl bg-white border border-[#162B3A]/10 shadow-sm">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-[#DB3E59]">
+                      {activeLocation.city} &bull; {activeLocation.country || selectedCountry}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      Open Today
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm font-medium text-[#162B3A]/80 leading-relaxed mb-3">
+                    {activeLocation.address}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#162B3A]/70">
+                    {(activeLocation.hours || activeLocation.opening_hours) && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-[#DB3E59]" />
+                        {activeLocation.hours || activeLocation.opening_hours}
+                      </span>
+                    )}
+                    {activeLocation.phone && (
+                      <a href={`tel:${activeLocation.phone}`} className="inline-flex items-center gap-1.5 hover:text-[#DB3E59]">
+                        <Phone className="w-3.5 h-3.5 text-[#DB3E59]" />
+                        {activeLocation.phone}
+                      </a>
+                    )}
+                  </div>
+                </div>
               )}
             </div>
 
