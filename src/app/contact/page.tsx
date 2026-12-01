@@ -313,7 +313,7 @@ export default function ContactPage() {
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20 flex flex-col md:flex-row items-center justify-between gap-8">
           
           <div className="flex flex-col items-start max-w-[540px]">
-            <span className="font-heading font-black text-xs sm:text-sm uppercase tracking-[0.2em] text-[#DB3E59] mb-3">
+            <span className="font-heading font-black text-sm sm:text-base uppercase tracking-[0.2em] text-[#DB3E59] mb-3">
               {cta.eyebrow || "LET'S GROW TOGETHER"}
             </span>
 
