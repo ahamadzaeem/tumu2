@@ -79,7 +79,7 @@ export default function FranchisePage() {
   };
 
   const galleryItems = React.useMemo(() => {
-    const f1 = getFormatGallery("kiosk_1", [0, 1, 2]);
+    const f1 = getFormatGallery("kiosk_1", [0, 2]);
     const f2 = getFormatGallery("kiosk_2", [4, 5]);
     const f3 = getFormatGallery("store", [6, 7]);
     const f4 = getFormatGallery("truck", [8]);
@@ -364,7 +364,7 @@ export default function FranchisePage() {
 
               {/* Visual Showcase (Dynamic Gallery Images) */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                {getFormatGallery("kiosk_1", [0, 1, 2]).map((img: any, idx: number) => (
+                {getFormatGallery("kiosk_1", [0, 2]).map((img: any, idx: number) => (
                   <button
                     key={`${img.src}-${idx}`}
                     type="button"
