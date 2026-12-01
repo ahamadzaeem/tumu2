@@ -66,14 +66,21 @@ export default function FranchisePage() {
     };
   };
 
+  const HIDDEN_FORMAT_IMAGES = new Set([
+    "/images/tumu/formats/kiosk1_counter.jpg",
+    "/images/tumu/formats/kiosk_elevation.jpg",
+  ]);
+
   const getFormatGallery = (formatId: string, fallbackIndices: number[]) => {
     const fmt = cmsFormats.find((f: any) => f.id === formatId);
     if (fmt?.gallery && Array.isArray(fmt.gallery) && fmt.gallery.length > 0) {
-      return fmt.gallery.map((g: any) => ({
-        src: g.src,
-        alt: g.alt || fmt.name,
-        label: fmt.name,
-      }));
+      return fmt.gallery
+        .filter((g: any) => !HIDDEN_FORMAT_IMAGES.has(g.src))
+        .map((g: any) => ({
+          src: g.src,
+          alt: g.alt || fmt.name,
+          label: fmt.name,
+        }));
     }
     return fallbackIndices.map((idx) => FORMAT_GALLERY[idx]);
   };
