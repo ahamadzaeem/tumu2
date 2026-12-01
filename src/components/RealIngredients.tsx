@@ -28,9 +28,9 @@ export default function RealIngredients() {
   };
 
   return (
-    <section className="relative w-full bg-[#F8F4EC] overflow-hidden flex flex-col lg:flex-row">
+    <section className="relative w-full bg-[#F8F4EC] overflow-hidden flex flex-col lg:flex-row lg:min-h-[100dvh]">
       {/* Left Side Photography (approx 62% width on desktop) */}
-      <div className="w-full lg:w-[62%] relative min-h-[400px] lg:min-h-[560px] overflow-hidden flex-shrink-0">
+      <div className="w-full lg:w-[62%] relative min-h-[400px] lg:min-h-[100dvh] overflow-hidden flex-shrink-0">
         <Image
           src="/images/tumu/real_ingredients.png"
           alt="Real Ingredients - Strawberry TUMU explosion"
