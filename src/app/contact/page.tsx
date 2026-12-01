@@ -274,7 +274,6 @@ export default function ContactPage() {
                       <span className="text-xs font-black uppercase tracking-wider text-[#DB3E59] bg-[#DB3E59]/10 px-2.5 py-0.5 rounded-full">
                         {office.country}
                       </span>
-                      <span className="text-[11px] font-bold text-[#162B3A]/60 uppercase">{office.role}</span>
                     </div>
                     <h4 className="text-sm sm:text-base font-black text-[#162B3A] uppercase mt-0.5">
                       {office.city}
