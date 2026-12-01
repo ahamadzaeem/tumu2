@@ -279,118 +279,40 @@ export default function LocationsClient() {
               )}
             </div>
 
-            {/* Right Column: Google Maps Interactive View */}
+            {/* Right Column: Google Maps Interactive View (Map Only) */}
             <div className="lg:col-span-7 sticky top-28">
-              <div className="bg-white rounded-3xl sm:rounded-[36px] p-4 sm:p-6 border border-black/5 shadow-2xl overflow-hidden flex flex-col">
-                
-                {/* Active Store Bar */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#162B3A]/10">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                      <span className="text-[11px] font-black uppercase tracking-wider text-[#DB3E59]">
-                        Selected Destination
-                      </span>
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-[#162B3A] uppercase tracking-tight">
-                      {activeLocation?.name || "TUMU Japanese Dessert Shop"}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-medium text-[#162B3A]/70">
-                      {activeLocation?.address}
-                    </p>
-                  </div>
-
+              <div className="relative w-full h-[400px] sm:h-[460px] lg:h-[500px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#162B3A]/10 shadow-xl bg-[#EFECE6]">
+                {activeLocation && (
                   <a
-                    href={activeLocation?.google_maps_url}
+                    href={activeLocation.google_maps_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DB3E59] text-white hover:bg-[#D81F51] text-xs font-black uppercase tracking-wider shadow-md hover:shadow-lg transition-all self-start sm:self-center shrink-0 cursor-pointer"
+                    className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-[#162B3A] hover:bg-[#DB3E59] hover:text-white text-xs font-bold shadow-md transition-all cursor-pointer"
                   >
-                    <span>Open in Google Maps</span>
+                    <span>Open in Maps</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
-                </div>
+                )}
 
-                {/* Embedded Map Frame */}
-                <div className="relative w-full h-[380px] sm:h-[460px] lg:h-[500px] rounded-2xl sm:rounded-3xl overflow-hidden border border-black/5 bg-[#EFECE6]">
-                  {activeLocation ? (
-                    <iframe
-                      title={`Google Maps - ${activeLocation.name}`}
-                      src={
-                        activeLocation.map_embed_url ||
-                        `https://maps.google.com/maps?q=${encodeURIComponent(
-                          activeLocation.name + " " + activeLocation.address
-                        )}&t=&z=15&ie=UTF8&iwloc=&output=embed`
-                      }
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="w-full h-full"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#162B3A]/50 font-bold text-sm">
-                      Select a store to view map
-                    </div>
-                  )}
-
-                  {/* Floating GPS Directions Overlay */}
-                  <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-xs p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-white/60 shadow-xl flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-[#DB3E59]/10 text-[#DB3E59] flex items-center justify-center shrink-0">
-                        <Compass className="w-5 h-5 animate-spin-slow" />
-                      </div>
-                      <div>
-                        <span className="block text-[11px] font-black uppercase tracking-wider text-[#162B3A]">
-                          Turn-By-Turn
-                        </span>
-                        <span className="text-[11px] font-medium text-[#162B3A]/60">
-                          Live mobile GPS available
-                        </span>
-                      </div>
-                    </div>
-                    <a
-                      href={activeLocation?.google_maps_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl bg-[#162B3A] text-white hover:bg-[#DB3E59] transition-colors"
-                      title="Navigate now"
-                    >
-                      <Navigation className="w-4 h-4 fill-current" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Bottom Quick Info */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 mt-2">
-                  <div className="p-3 rounded-2xl bg-[#FAF4E7] border border-black/5">
-                    <span className="block text-[10px] font-black uppercase tracking-wider text-[#162B3A]/50 mb-0.5">
-                      Service
-                    </span>
-                    <span className="text-xs font-bold text-[#162B3A]">
-                      Dine-in &amp; Takeaway
-                    </span>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-[#FAF4E7] border border-black/5">
-                    <span className="block text-[10px] font-black uppercase tracking-wider text-[#162B3A]/50 mb-0.5">
-                      Preparation
-                    </span>
-                    <span className="text-xs font-bold text-[#DB3E59]">
-                      Freshly Piped
-                    </span>
-                  </div>
-                  <div className="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-[#FAF4E7] border border-black/5">
-                    <span className="block text-[10px] font-black uppercase tracking-wider text-[#162B3A]/50 mb-0.5">
-                      Format
-                    </span>
-                    <span className="text-xs font-bold text-[#162B3A]">
-                      Boutique &amp; Kiosk
-                    </span>
-                  </div>
-                </div>
-
+                <iframe
+                  key={activeLocation?.id || selectedCountry || "map"}
+                  title={`Google Maps - ${activeLocation?.name || selectedCountry || "TUMU"}`}
+                  src={
+                    activeLocation?.map_embed_url ||
+                    `https://maps.google.com/maps?q=${encodeURIComponent(
+                      activeLocation
+                        ? `${activeLocation.name} ${activeLocation.address} ${activeLocation.country || selectedCountry}`
+                        : selectedCountry || "Dubai, UAE"
+                    )}&t=&z=${activeLocation ? 15 : 10}&ie=UTF8&iwloc=&output=embed`
+                  }
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full"
+                />
               </div>
             </div>
 
