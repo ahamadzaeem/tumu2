@@ -96,19 +96,32 @@ export default function ProductAnatomy() {
 
       if (st) st.kill();
 
+      let rafId: number | null = null;
+      let latestTargetTime = 0;
+
+      const applySeek = () => {
+        rafId = null;
+        if (video.seeking) {
+          rafId = requestAnimationFrame(applySeek);
+          return;
+        }
+        if (Math.abs(video.currentTime - latestTargetTime) > 0.008) {
+          video.currentTime = latestTargetTime;
+        }
+      };
+
       st = ScrollTrigger.create({
         trigger: container,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.15, // Responsive 150ms interpolation synchronized with Lenis
+        scrub: 0.1,
         onUpdate: (self) => {
           if (!video.duration || isNaN(video.duration)) return;
           const maxTime = Math.max(0, video.duration - 0.05);
-          const targetTime = Math.max(0, Math.min(self.progress * maxTime, maxTime));
+          latestTargetTime = Math.max(0, Math.min(self.progress * maxTime, maxTime));
 
-          // Direct high-precision seeking (no fastSeek jumping, no event throttling)
-          if (Math.abs(video.currentTime - targetTime) > 0.01) {
-            video.currentTime = targetTime;
+          if (rafId === null) {
+            rafId = requestAnimationFrame(applySeek);
           }
         },
       });
