@@ -661,10 +661,6 @@ export default function FlavoursClient() {
               </div>
               
               <div className="relative z-10 mt-12 sm:mt-28 flex flex-col items-center w-full">
-                <span className={`inline-block px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[9px] sm:text-xs font-bold tracking-wider uppercase mb-2 sm:mb-6 ${tagBgClass} ${tagTextClass}`}>
-                  {flavor.tag || flavor.category}
-                </span>
-                
                 <h2 className={`text-sm sm:text-2xl font-bold uppercase tracking-tight mb-1.5 sm:mb-4 leading-tight transition-colors duration-300 ${textColorClass}`}>
                   {flavor.name}
                 </h2>
