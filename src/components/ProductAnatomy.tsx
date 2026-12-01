@@ -184,7 +184,7 @@ export default function ProductAnatomy() {
       lineScale: lineCrunch,
       color: "text-[#DE3558]", // Brand Pink
       lineBg: "bg-[#DE3558]",
-      lineWidth: "w-12 sm:w-14 md:w-16 lg:w-20 xl:w-24",
+      lineWidth: "w-4 sm:w-6 md:w-7 lg:w-8 xl:w-10",
       lineRotation: "rotate-0",
     },
     {
