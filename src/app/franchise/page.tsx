@@ -202,6 +202,7 @@ export default function FranchisePage() {
             fill
             className="object-cover object-right"
             priority
+            unoptimized
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#FAF4E7] via-[#FAF4E7]/80 to-transparent lg:hidden" />
         </div>
