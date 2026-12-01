@@ -756,13 +756,9 @@ export default function FlavoursClient() {
 
         {/* Bottom CTA for Franchise & Locations */}
         <div className="mt-24 p-8 sm:p-12 rounded-[36px] bg-white/70 border border-black/5 text-center flex flex-col items-center max-w-4xl mx-auto shadow-sm">
-          <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-[#162B3A] mb-4 tracking-tight">
-            {fp.ctaHeadingLine1 || "GOT A TUMU CRAVING?"}<br />
-            {fp.ctaHeadingLine2 || "WE’VE GOT YOU"}
+          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase text-[#162B3A] mb-8 tracking-tight leading-snug max-w-3xl">
+            {fp.ctaHeadingLine1 || "LOVE TUMU? GET IN TOUCH AND EXPLORE BRINGING US TO YOUR REGION"}
           </h3>
-          <p className="font-heading text-sm sm:text-base lg:text-lg text-[#162B3A]/85 uppercase tracking-wide max-w-2xl mb-8">
-            {fp.ctaDescription || "LOVE TUMU? GET IN TOUCH AND EXPLORE BRINGING US TO YOUR REGION"}
-          </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/locations"
