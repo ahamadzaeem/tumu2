@@ -30,7 +30,7 @@ export default function OurStoryClient() {
     },
     section2: {
       eyebrow: "THE ARTIST BEHIND TUMU",
-      headingLine1: "JAPANESE PASTRY ARTIST |",
+      headingLine1: "JAPANESE PASTRY ARTIST",
       headingLine2: "CHEF REN",
       description:
         "The art of sweetness, perfected. Crafted by Tokyo based Chef Ren, TUMU combines Japanese precision with irresistible indulgence. From its delicate crisp shell to its smooth, rich cream, every detail is made to delight the senses.",
@@ -115,7 +115,7 @@ export default function OurStoryClient() {
             </span>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-black uppercase tracking-tight leading-[1.02] mb-4">
-              <span className="block text-[#162B3A]">{story.section2?.headingLine1 || "JAPANESE PASTRY ARTIST |"}</span>
+              <span className="block text-[#162B3A]">{story.section2?.headingLine1 || "JAPANESE PASTRY ARTIST"}</span>
               <span className="block text-[#DB3E59]">{story.section2?.headingLine2 || "CHEF REN"}</span>
             </h2>
 
