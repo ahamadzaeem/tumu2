@@ -790,9 +790,6 @@ export default function FranchisePage() {
             
             {/* Left Column: Headline & Value Prop */}
             <div className="lg:col-span-5 flex flex-col items-start pt-2">
-              <span className="font-black text-xs sm:text-sm uppercase tracking-[0.2em] text-[#DB3E59] mb-3 bg-white/40 px-3.5 py-1 rounded-full border border-[#DB3E59]/20">
-                FRANCHISE APPLICATION</span>
-
               <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-black uppercase tracking-tight leading-[0.95] mb-5">
                 <span className="block text-[#162B3A]">BRING TUMU</span>
                 <span className="block text-[#162B3A]">
