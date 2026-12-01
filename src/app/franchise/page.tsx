@@ -370,7 +370,7 @@ export default function FranchisePage() {
               })()}
 
               {/* Visual Showcase (Dynamic Gallery Images) */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                 {getFormatGallery("kiosk_1", [0, 2]).map((img: any, idx: number) => (
                   <button
                     key={`${img.src}-${idx}`}
@@ -446,7 +446,7 @@ export default function FranchisePage() {
               })()}
 
               {/* Visual Showcase (Dynamic Gallery Images) */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                 {getFormatGallery("kiosk_2", [4, 5]).map((img: any, idx: number) => (
                   <button
                     key={`${img.src}-${idx}`}
