@@ -2429,6 +2429,123 @@ export default function AdminPage() {
                 </div>
               ))}
             </div>
+
+            {/* ── CREAM FILLINGS EDITOR ── */}
+            <div className="mt-8 pt-8 border-t border-black/10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                  <h3 className="text-xl font-black text-[#162B3A] uppercase tracking-tight">
+                    Cream Fillings Collections
+                  </h3>
+                  <p className="text-xs font-medium text-[#162B3A]/60 mt-1">
+                    Add, edit, or remove cream fillings shown on the Flavours page.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await fetch("/api/cms", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ content: siteContent }),
+                    });
+                    alert("Cream fillings saved!");
+                  }}
+                  className="px-5 py-2.5 rounded-full bg-[#DB3E59] text-white text-xs font-black uppercase tracking-wider hover:bg-[#D81F51] transition-all cursor-pointer"
+                >
+                  Save Fillings
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {(
+                  (siteContent as any)?.flavoursPage?.collections || [
+                    { id: "classic", title: "CLASSIC COLLECTION", items: [{ name: "Vanilla" }, { name: "Chocolate" }, { name: "Cream & Cookies" }, { name: "Strawberry" }, { name: "Lemon" }, { name: "Cheese" }] },
+                    { id: "signature", title: "SIGNATURE CREATIONS", items: [{ name: "Salted Caramel" }, { name: "Tiramisu" }, { name: "Lotus" }, { name: "Chocolate Hazelnut" }, { name: "Matcha" }, { name: "Choco Mint" }, { name: "Peanut Butter" }, { name: "Raspberry" }, { name: "Chocolate Raspberry" }] },
+                    { id: "artisan", title: "ARTISAN SELECTION", items: [{ name: "Pistachio" }, { name: "Pistachio Kunafa" }, { name: "Blueberry" }, { name: "Hojicha" }, { name: "Dark Chocolate" }, { name: "Milk Chocolate" }] },
+                    { id: "indian", title: "INDIAN INSPIRATIONS", items: [{ name: "Kesar" }, { name: "Mango" }, { name: "Rose" }, { name: "Gulab Jamun" }] },
+                  ]
+                ).map((col: any, colIdx: number) => {
+                  const updateCollections = (updater: (cols: any[]) => any[]) => {
+                    const baseCols = (siteContent as any)?.flavoursPage?.collections || [
+                      { id: "classic", title: "CLASSIC COLLECTION", items: [{ name: "Vanilla" }, { name: "Chocolate" }, { name: "Cream & Cookies" }, { name: "Strawberry" }, { name: "Lemon" }, { name: "Cheese" }] },
+                      { id: "signature", title: "SIGNATURE CREATIONS", items: [{ name: "Salted Caramel" }, { name: "Tiramisu" }, { name: "Lotus" }, { name: "Chocolate Hazelnut" }, { name: "Matcha" }, { name: "Choco Mint" }, { name: "Peanut Butter" }, { name: "Raspberry" }, { name: "Chocolate Raspberry" }] },
+                      { id: "artisan", title: "ARTISAN SELECTION", items: [{ name: "Pistachio" }, { name: "Pistachio Kunafa" }, { name: "Blueberry" }, { name: "Hojicha" }, { name: "Dark Chocolate" }, { name: "Milk Chocolate" }] },
+                      { id: "indian", title: "INDIAN INSPIRATIONS", items: [{ name: "Kesar" }, { name: "Mango" }, { name: "Rose" }, { name: "Gulab Jamun" }] },
+                    ];
+                    const nextCols = updater(JSON.parse(JSON.stringify(baseCols)));
+                    setSiteContent((prev: any) => ({
+                      ...prev,
+                      flavoursPage: {
+                        ...(prev?.flavoursPage || {}),
+                        collections: nextCols,
+                      },
+                    }));
+                  };
+
+                  return (
+                    <div key={col.id} className="p-5 rounded-2xl bg-[#FAF4E7]/60 border border-black/10 flex flex-col gap-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <input
+                          type="text"
+                          value={col.title}
+                          onChange={(e) =>
+                            updateCollections((cols) => {
+                              cols[colIdx].title = e.target.value;
+                              return cols;
+                            })
+                          }
+                          className="font-black text-sm uppercase tracking-wider text-[#162B3A] bg-transparent border-b border-transparent focus:border-[#DB3E59] outline-none w-full"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateCollections((cols) => {
+                              cols[colIdx].items.push({ name: "New Filling" });
+                              return cols;
+                            })
+                          }
+                          className="px-3 py-1.5 rounded-full bg-[#162B3A] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#DB3E59] transition-colors shrink-0 cursor-pointer"
+                        >
+                          + Add
+                        </button>
+                      </div>
+
+                      <div className="space-y-2">
+                        {(col.items || []).map((item: any, itemIdx: number) => (
+                          <div key={itemIdx} className="flex items-center gap-2">
+                            <input
+                              type="text"
+                              value={item.name}
+                              onChange={(e) =>
+                                updateCollections((cols) => {
+                                  cols[colIdx].items[itemIdx].name = e.target.value;
+                                  return cols;
+                                })
+                              }
+                              className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-black/10 text-xs font-semibold text-[#162B3A] outline-none focus:border-[#DB3E59]"
+                            />
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateCollections((cols) => {
+                                  cols[colIdx].items.splice(itemIdx, 1);
+                                  return cols;
+                                })
+                              }
+                              className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                              title="Remove filling"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         )}
 

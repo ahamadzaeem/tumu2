@@ -272,8 +272,7 @@ export async function fetchFlavors(): Promise<Flavor[]> {
       .from("flavors")
       .select("*")
       .eq("is_active", true)
-      .order("display_order", { ascending: true })
-      .limit(8);
+      .order("display_order", { ascending: true });
 
     if (error || !data || data.length === 0) {
       return DEFAULT_FLAVORS;

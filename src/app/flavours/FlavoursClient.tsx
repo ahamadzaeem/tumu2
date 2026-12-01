@@ -704,7 +704,10 @@ export default function FlavoursClient() {
 
             {/* 2x2 Collection Cards Grid */}
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-              {COLLECTIONS_DATA.map((col, idx) => {
+              {((fp.collections && Array.isArray(fp.collections) && fp.collections.length > 0)
+                ? fp.collections
+                : COLLECTIONS_DATA
+              ).map((col: any, idx: number) => {
                 const isTealHighlight = idx === 3;
                 return (
                   <div
@@ -725,7 +728,7 @@ export default function FlavoursClient() {
 
                       {/* 2-Column Bulleted List */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-2">
-                        {col.items.map((item) => (
+                        {col.items.map((item: any) => (
                           <div key={item.name} className="flex items-center gap-2.5">
                             <span className="w-2 h-2 rounded-full bg-[#FDE67B] shrink-0" />
                             <span className="font-sans font-bold uppercase tracking-wide text-white text-xs sm:text-sm leading-snug">
