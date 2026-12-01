@@ -538,11 +538,6 @@ export default function LocationsClient() {
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#79D2D9]/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20 relative z-10 text-center flex flex-col items-center">
-          
-          <span className="font-black text-xs sm:text-sm uppercase tracking-[0.25em] text-[#FF758F] mb-3">
-            EXPANDING IN UAE &amp; GLOBALLY
-          </span>
-
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[0.95] mb-6 max-w-3xl">
             CAN&apos;T FIND A STORE IN YOUR CITY YET?
           </h2>
