@@ -27,14 +27,14 @@ export default function FranchiseSection() {
     description: "",
     buttonText: "Join Our Growing Franchise Family",
     buttonLink: "/franchise#form",
-    format1: "Easy-to-Operate Format",
+    format1: "Easy to Operate Format",
     format2: "Low Investment",
     format3: "Attractive Returns",
     format4: "Target ROI Within 12 Months"
   };
 
   const benefits = [
-    { title: franchiseCta.format1 || "Easy-to-Operate Format" },
+    { title: franchiseCta.format1 || "Easy to Operate Format" },
     { title: franchiseCta.format2 || "Low Investment" },
     { title: franchiseCta.format3 || "Attractive Returns" },
     { title: franchiseCta.format4 || "Target ROI Within 12 Months" },

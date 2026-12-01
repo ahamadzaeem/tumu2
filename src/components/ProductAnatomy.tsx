@@ -27,7 +27,7 @@ export default function ProductAnatomy() {
     layer1Title: "Crunchy Almond Topping",
     layer1Desc: "Specially crafted almond crunch with our secret recipe for an irresistibly crispy bite",
     layer2Title: "Hot, Golden & Crispy Outer Layer",
-    layer2Desc: "Oven-baked to a rich golden crunch every single order.",
+    layer2Desc: "Oven baked to a rich golden crunch every single order.",
     layer3Title: "Smooth and Chilled Cream",
     layer3Desc: "Velvety Japanese cream piped fresh into the warm crust.",
   };
@@ -165,7 +165,7 @@ export default function ProductAnatomy() {
     {
       num: "02",
       title: anatomy.layer2Title || "Hot, Golden & Crispy Outer Layer",
-      description: anatomy.layer2Desc || "Oven-baked to a rich golden crunch every single order.",
+      description: anatomy.layer2Desc || "Oven baked to a rich golden crunch every single order.",
       opacity: opacityCrunch,
       yPos: yCrunch,
       lineScale: lineCrunch,

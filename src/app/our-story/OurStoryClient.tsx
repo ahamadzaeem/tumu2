@@ -23,9 +23,9 @@ export default function OurStoryClient() {
   const story = content?.story || {
     section1: {
       heading: "FIVE YEARS OF MIXING, BAKING, TESTING & DREAMING",
-      p1: "What began as a dream in the mind of a Japanese chef became a five-year journey of passion, creativity and countless experiments.",
+      p1: "What began as a dream in the mind of a Japanese chef became a five year journey of passion, creativity and countless experiments.",
       p2: "Every detail perfected. Every bite imagined differently.",
-      p3: "Meet TUMU – where crispy warmth meets creamy sweetness, bringing together hot and cold, crisp and smooth in one unforgettable bite.",
+      p3: "Meet TUMU where crispy warmth meets creamy sweetness, bringing together hot and cold, crisp and smooth in one unforgettable bite.",
       tagline: "HOT. CRISPY. SWEET. CREAMY. SIMPLY TUMU.",
     },
     section2: {

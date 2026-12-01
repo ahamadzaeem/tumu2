@@ -430,7 +430,7 @@ export default function LocationsClient() {
               WHAT TO EXPECT
             </span>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#162B3A]">
-              THE TUMU IN-STORE <span className="text-[#DB3E59]">EXPERIENCE</span>
+              THE TUMU IN STORE <span className="text-[#DB3E59]">EXPERIENCE</span>
             </h2>
             <div className="w-12 h-1 bg-[#DB3E59] mt-4 mb-4" />
             <p className="text-[#162B3A]/80 font-semibold text-base sm:text-lg max-w-2xl">
@@ -452,7 +452,7 @@ export default function LocationsClient() {
                 BAKED FRESH DAILY
               </h3>
               <p className="text-sm font-medium text-[#162B3A]/70 leading-relaxed">
-                TUMU is freshly baked in small batches throughout the day in our open-view ovens for that signature caramelized crunch at its very best.
+                TUMU is freshly baked in small batches throughout the day in our open view ovens for that signature caramelized crunch at its very best.
               </p>
             </div>
 
@@ -467,7 +467,7 @@ export default function LocationsClient() {
                 PIPED TO ORDER
               </h3>
               <p className="text-sm font-medium text-[#162B3A]/70 leading-relaxed">
-                TUMU is never pre-filled. Every piece is filled fresh to order right in front of you for the perfect crunch outside and a creamy cold delight inside.
+                TUMU is never pre filled. Every piece is filled fresh to order right in front of you for the perfect crunch outside and a creamy cold delight inside.
               </p>
             </div>
 
@@ -482,7 +482,7 @@ export default function LocationsClient() {
                 SWEET. SIMPLE. MADE TO MOVE WITH YOU
               </h3>
               <p className="text-sm font-medium text-[#162B3A]/70 leading-relaxed">
-                TUMU’s custom-designed packaging makes every bite mess-free and easy to enjoy on the go
+                TUMU’s custom designed packaging makes every bite mess free and easy to enjoy on the go
               </p>
             </div>
 

@@ -803,7 +803,7 @@ export default function FranchisePage() {
               <div className="w-14 h-1.5 bg-[#DB3E59] rounded-full mb-6" />
 
               <p className="text-[#162B3A]/85 font-medium text-base sm:text-lg leading-relaxed mb-8">
-                Join Japan’s most exciting artisanal crunchy cream stick phenomenon. Select your preferred concept—<strong>Premium Island</strong>, <strong>Express Stop</strong>, <strong>Experience Store</strong>, or <strong>Mobile Truck</strong>—and get in touch directly with our business development team.
+                Join Japan’s most exciting artisanal crunchy cream stick phenomenon. Select your preferred concept <strong>Premium Island</strong>, <strong>Express Stop</strong>, <strong>Experience Store</strong>, or <strong>Mobile Truck</strong> and get in touch directly with our business development team.
               </p>
 
               {/* Perks Checklist */}

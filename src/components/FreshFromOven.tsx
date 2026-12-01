@@ -25,7 +25,7 @@ export default function FreshFromOven() {
     headlineLine3: "FILLED",
     headlineLine4: "HAPPINESS",
     description:
-      "Every TUMU stick is freshly baked to a golden crunch and filled with smooth, chilled cream — so you can enjoy the perfect balance of crisp outside, creamy inside, every time.",
+      "Every TUMU stick is freshly baked to a golden crunch and filled with smooth, chilled cream so you can enjoy the perfect balance of crisp outside, creamy inside, every time.",
     buttonText: "Explore TUMU",
     buttonLink: "/our-story",
   };
@@ -45,12 +45,13 @@ export default function FreshFromOven() {
           {(() => {
             const desc =
               fresh.description ||
-              "Every TUMU stick is freshly baked to a golden crunch and filled with smooth, chilled cream — so you can enjoy the perfect balance of crisp outside, creamy inside, every time.";
-            if (desc.includes("— so ")) {
-              const [first, second] = desc.split("— so ");
+              "Every TUMU stick is freshly baked to a golden crunch and filled with smooth, chilled cream so you can enjoy the perfect balance of crisp outside, creamy inside, every time.";
+            if (desc.includes(" so you can ")) {
+              const [first, second] = desc.split(" so you can ");
               return (
                 <>
-                  {first}—<br className="hidden sm:inline" /> so {second}
+                  {first}
+                  <br className="hidden sm:inline" /> so you can {second}
                 </>
               );
             }
