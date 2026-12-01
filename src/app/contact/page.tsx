@@ -112,9 +112,9 @@ export default function ContactPage() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="max-w-[540px] flex flex-col items-start"
           >
-            <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-black uppercase tracking-tight leading-[0.92] mb-4">
-              <span className="block text-[#162B3A]">{hero.headingLine1 || "LET'S"}</span>
-              <span className="block text-[#DB3E59]">{hero.headingLine2 || "CONNECT"}</span>
+            <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-black uppercase tracking-tight leading-[0.95] mb-4 whitespace-nowrap">
+              <span className="text-[#162B3A]">{hero.headingLine1 || "LET'S"} </span>
+              <span className="text-[#DB3E59]">{hero.headingLine2 || "CONNECT"}</span>
             </h1>
 
             <div className="w-12 h-1 bg-[#DB3E59] mb-6" />
