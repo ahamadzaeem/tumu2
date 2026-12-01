@@ -767,7 +767,7 @@ export default function FranchisePage() {
             <div className="pt-8">
               <a
                 href="#form"
-                className="inline-block text-xs sm:text-sm font-black uppercase tracking-wide text-[#162B3A] hover:text-[#DB3E59] transition-colors"
+                className="inline-flex items-center gap-2 px-6 sm:px-8 py-3.5 rounded-full bg-[#DB3E59] hover:bg-[#D81F51] text-white text-xs sm:text-sm font-black uppercase tracking-wide transition-all shadow-md hover:shadow-lg active:scale-95"
               >
                 REQUEST THE FULL FINANCIAL REPORT AND DETAILED FRANCHISE INVESTMENT PROFILE BY CLICKING THE LINK BELOW →
               </a>
