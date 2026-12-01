@@ -468,16 +468,6 @@ export default function LocationsClient() {
                 Franchise Opportunity
               </PillButton>
             </Link>
-            <Link href="/catering">
-              <PillButton variant="white" showArrow>
-                Catering &amp; Events
-              </PillButton>
-            </Link>
-            <Link href="/contact">
-              <PillButton variant="outline" className="border-white text-white hover:bg-white hover:text-[#162B3A]" showArrow>
-                Contact Team
-              </PillButton>
-            </Link>
           </div>
 
         </div>
