@@ -145,15 +145,15 @@ export default function ProductAnatomy() {
   }, []);
 
   // ─── 3-STEP SCROLL ANIMATIONS (Smooth Non-Glitching Cross-Fades) ───
-  // Step 1 [0.08 - 0.38]: Crunchy Almond Topping
-  const opacityAlmond = useTransform(scrollYProgress, [0.08, 0.16, 0.32, 0.40], [0, 1, 1, 0]);
-  const yAlmond = useTransform(scrollYProgress, [0.08, 0.16, 0.32, 0.40], [30, 0, 0, -30]);
-  const lineAlmond = useTransform(scrollYProgress, [0.08, 0.16, 0.32, 0.40], [0, 1, 1, 0]);
+  // Step 1 [0.06 - 0.28]: Crunchy Almond Topping
+  const opacityAlmond = useTransform(scrollYProgress, [0.06, 0.12, 0.22, 0.28], [0, 1, 1, 0]);
+  const yAlmond = useTransform(scrollYProgress, [0.06, 0.12, 0.22, 0.28], [30, 0, 0, -30]);
+  const lineAlmond = useTransform(scrollYProgress, [0.06, 0.12, 0.22, 0.28], [0, 1, 1, 0]);
 
-  // Step 2 [0.38 - 0.68]: Hot, Golden & Crispy Outer Layer
-  const opacityCrunch = useTransform(scrollYProgress, [0.38, 0.46, 0.62, 0.70], [0, 1, 1, 0]);
-  const yCrunch = useTransform(scrollYProgress, [0.38, 0.46, 0.62, 0.70], [30, 0, 0, -30]);
-  const lineCrunch = useTransform(scrollYProgress, [0.38, 0.46, 0.62, 0.70], [0, 1, 1, 0]);
+  // Step 2 [0.27 - 0.70]: Hot, Golden & Crispy Outer Layer
+  const opacityCrunch = useTransform(scrollYProgress, [0.27, 0.34, 0.62, 0.70], [0, 1, 1, 0]);
+  const yCrunch = useTransform(scrollYProgress, [0.27, 0.34, 0.62, 0.70], [30, 0, 0, -30]);
+  const lineCrunch = useTransform(scrollYProgress, [0.27, 0.34, 0.62, 0.70], [0, 1, 1, 0]);
 
   // Step 3 [0.68 - 0.98]: Smooth and Chilled Cream
   const opacityCream = useTransform(scrollYProgress, [0.68, 0.76, 0.90, 0.98], [0, 1, 1, 0]);
