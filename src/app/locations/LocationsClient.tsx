@@ -25,9 +25,9 @@ import {
 } from "lucide-react";
 
 export default function LocationsClient() {
-  const [locations, setLocations] = useState<StoreLocation[]>(DEFAULT_LOCATIONS);
-  const [selectedCountry, setSelectedCountry] = useState<string>(DEFAULT_LOCATIONS[0]?.country || "UAE");
-  const [activeLocationId, setActiveLocationId] = useState<string>(DEFAULT_LOCATIONS[0].id);
+  const [locations, setLocations] = useState<StoreLocation[]>([]);
+  const [selectedCountry, setSelectedCountry] = useState<string>("");
+  const [activeLocationId, setActiveLocationId] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [content, setContent] = useState(getSiteContent());
 
@@ -47,10 +47,13 @@ export default function LocationsClient() {
     async function load() {
       try {
         const data = await fetchLocations();
-        if (isMounted && data && data.length > 0) {
-          setLocations(data);
-          setSelectedCountry(data[0].country || "UAE");
-          setActiveLocationId(data[0].id);
+        if (isMounted) {
+          const valid = (data || []).filter((l) => !DEFAULT_LOCATIONS.some((d) => d.id === l.id));
+          setLocations(valid);
+          if (valid.length > 0) {
+            setSelectedCountry(valid[0].country || "UAE");
+            setActiveLocationId(valid[0].id);
+          }
         }
       } catch (err) {
         console.error("Error loading locations:", err);
