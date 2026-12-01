@@ -26,7 +26,7 @@ import {
 
 export default function LocationsClient() {
   const [locations, setLocations] = useState<StoreLocation[]>([]);
-  const [selectedCountry, setSelectedCountry] = useState<string>("");
+  const [selectedCountry, setSelectedCountry] = useState<string>("UAE");
   const [activeLocationId, setActiveLocationId] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [content, setContent] = useState(getSiteContent());
@@ -68,7 +68,13 @@ export default function LocationsClient() {
   }, []);
 
   const countries = Array.from(
-    new Set(locations.map((l) => l.country || "UAE"))
+    new Set([
+      "UAE",
+      "India",
+      "UK",
+      "Japan",
+      ...locations.map((l) => l.country || "UAE"),
+    ])
   );
 
   const filteredLocations = locations.filter(
