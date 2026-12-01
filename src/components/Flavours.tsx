@@ -74,11 +74,6 @@ export default function Flavours() {
             {content?.home?.flavoursSection?.headingLine1 || "CRUSTÉ FLAVOURS"}
           </h2>
 
-          {/* 2. Subtitle */}
-          <p className="font-heading text-[16px] xs:text-[18px] sm:text-[22px] lg:text-[24px] text-white/95 uppercase tracking-wide mt-2.5 sm:mt-3">
-            {content?.home?.flavoursSection?.subheading || "EXPLORE TUMU’S SIGNATURE CRISPY SHELL FLAVOURS"}
-          </p>
-
           {/* 3. Tagline directly underneath heading */}
           <div className="mt-2 sm:mt-2.5">
             <p className="font-heading text-[16px] xs:text-[18px] sm:text-[22px] lg:text-[24px] text-white/95 uppercase tracking-wide">

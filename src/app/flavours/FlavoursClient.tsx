@@ -627,9 +627,6 @@ export default function FlavoursClient() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#162B3A]">
             {fp.crustHeading || "CRUSTÉ FLAVOURS"}
           </h2>
-          <p className="font-heading text-base sm:text-lg lg:text-xl text-[#162B3A]/80 uppercase tracking-wide mt-1.5">
-            {fp.crustSubheading || "EXPLORE TUMU'S SIGNATURE CRISPY SHELL FLAVOURS"}
-          </p>
         </div>
 
         {/* Flavors Grid: 2 in a row on phone, 4 on desktop */}
