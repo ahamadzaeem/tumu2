@@ -683,9 +683,8 @@ export default function FlavoursClient() {
             {/* Top Header Row: Title Left + 25 Unique Fillings Badge Right */}
             <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
               <div>
-                <h2 className="font-heading text-4xl sm:text-5xl lg:text-[60px] text-white leading-[0.96] tracking-tight">
-                  {fp.creamHeadingLine1 || "Cream Filling"}<br />
-                  {fp.creamHeadingLine2 || "Flavours"}
+                <h2 className="font-heading text-3xl sm:text-5xl lg:text-[54px] text-white leading-[0.96] tracking-tight uppercase">
+                  {fp.creamHeadingLine1 || "CREAM FILLING"} {fp.creamHeadingLine2 || "FLAVOURS"}
                 </h2>
                 <p className="font-heading text-base sm:text-lg lg:text-xl text-white/95 uppercase tracking-wide mt-3 max-w-3xl leading-relaxed">
                   {fp.creamSubheading || "CREAM FILLINGS MADE WITH JAPANESE IMPORTS BLENDED WITH PREMIUM LOCAL INGREDIENTS"}
