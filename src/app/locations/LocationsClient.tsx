@@ -394,7 +394,7 @@ export default function LocationsClient() {
 
           </div>
 
-          {/* Store Gallery Visuals: Horizontal Scroll (2 per screen on desktop) */}
+          {/* Store Gallery Visuals: Horizontal Scroll (2 per screen on desktop, no text overlay) */}
           <div className="flex gap-6 sm:gap-8 overflow-x-auto snap-x snap-mandatory pb-4 scrollbar-thin scrollbar-thumb-[#162B3A]/20 scrollbar-track-transparent">
             {(locations.length > 0
               ? locations.map((loc, idx) => ({
@@ -402,23 +402,30 @@ export default function LocationsClient() {
                   image:
                     loc.image ||
                     (idx % 2 === 0
-                      ? "/images/tumu/formats/kiosk_elevation.jpg"
+                      ? "/images/tumu/formats/kiosk1_exterior.jpg"
                       : "/images/tumu/formats/outlet_counter.jpg"),
-                  eyebrow: `${loc.city} • ${loc.country || "UAE"}`,
-                  title: loc.name,
+                  alt: loc.name,
                 }))
               : [
                   {
-                    id: "concept-1",
-                    image: "/images/tumu/formats/kiosk_elevation.jpg",
-                    eyebrow: "Store Concept",
-                    title: "High-Impact Mall Kiosks",
+                    id: "outlet-1",
+                    image: "/images/tumu/formats/kiosk1_exterior.jpg",
+                    alt: "TUMU Outlet 1",
                   },
                   {
-                    id: "concept-2",
+                    id: "outlet-2",
                     image: "/images/tumu/formats/outlet_counter.jpg",
-                    eyebrow: "Aesthetic Design",
-                    title: "Minimalist Japanese Architecture",
+                    alt: "TUMU Outlet 2",
+                  },
+                  {
+                    id: "outlet-3",
+                    image: "/images/tumu/formats/outlet_storefront.jpg",
+                    alt: "TUMU Outlet 3",
+                  },
+                  {
+                    id: "outlet-4",
+                    image: "/images/tumu/formats/kiosk_perspective.jpg",
+                    alt: "TUMU Outlet 4",
                   },
                 ]
             ).map((item) => (
@@ -428,19 +435,10 @@ export default function LocationsClient() {
               >
                 <Image
                   src={item.image}
-                  alt={item.title}
+                  alt={item.alt}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <span className="text-xs font-black uppercase tracking-wider text-[#FF758F] mb-1 block">
-                    {item.eyebrow}
-                  </span>
-                  <h4 className="text-xl font-black text-white uppercase tracking-tight">
-                    {item.title}
-                  </h4>
-                </div>
               </div>
             ))}
           </div>
