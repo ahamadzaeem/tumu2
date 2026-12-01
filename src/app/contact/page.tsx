@@ -335,7 +335,7 @@ export default function ContactPage() {
 
           <div className="shrink-0">
             <Link
-              href="/franchise"
+              href="/franchise#form"
               className="px-8 py-4 sm:px-10 sm:py-5 rounded-full bg-[#DB3E59] hover:bg-[#D81F51] text-white font-black text-base uppercase tracking-wide transition-all shadow-lg hover:shadow-xl active:scale-95 flex items-center gap-3"
             >
               <span>{cta.buttonText || "Enquire Now"}</span>
