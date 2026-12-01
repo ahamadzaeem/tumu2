@@ -271,13 +271,12 @@ export async function fetchFlavors(): Promise<Flavor[]> {
     const { data, error } = await supabase
       .from("flavors")
       .select("*")
-      .eq("is_active", true)
       .order("display_order", { ascending: true });
 
     if (error || !data || data.length === 0) {
       return DEFAULT_FLAVORS;
     }
-    return data.map(normalizeFlavor);
+    return data.filter((f: any) => f.is_active !== false).map(normalizeFlavor);
   } catch (err) {
     console.error("Failed to fetch flavors from Supabase, using defaults:", err);
     return DEFAULT_FLAVORS;
