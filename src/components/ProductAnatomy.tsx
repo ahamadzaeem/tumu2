@@ -150,15 +150,15 @@ export default function ProductAnatomy() {
   const yAlmond = useTransform(scrollYProgress, [0.06, 0.12, 0.22, 0.28], [30, 0, 0, -30]);
   const lineAlmond = useTransform(scrollYProgress, [0.06, 0.12, 0.22, 0.28], [0, 1, 1, 0]);
 
-  // Step 2 [0.27 - 0.70]: Hot, Golden & Crispy Outer Layer
-  const opacityCrunch = useTransform(scrollYProgress, [0.27, 0.34, 0.62, 0.70], [0, 1, 1, 0]);
-  const yCrunch = useTransform(scrollYProgress, [0.27, 0.34, 0.62, 0.70], [30, 0, 0, -30]);
-  const lineCrunch = useTransform(scrollYProgress, [0.27, 0.34, 0.62, 0.70], [0, 1, 1, 0]);
+  // Step 2 [0.27 - 0.56]: Hot, Golden & Crispy Outer Layer
+  const opacityCrunch = useTransform(scrollYProgress, [0.27, 0.34, 0.48, 0.56], [0, 1, 1, 0]);
+  const yCrunch = useTransform(scrollYProgress, [0.27, 0.34, 0.48, 0.56], [30, 0, 0, -30]);
+  const lineCrunch = useTransform(scrollYProgress, [0.27, 0.34, 0.48, 0.56], [0, 1, 1, 0]);
 
-  // Step 3 [0.68 - 0.98]: Smooth and Chilled Cream
-  const opacityCream = useTransform(scrollYProgress, [0.68, 0.76, 0.90, 0.98], [0, 1, 1, 0]);
-  const yCream = useTransform(scrollYProgress, [0.68, 0.76, 0.90, 0.98], [30, 0, 0, -30]);
-  const lineCream = useTransform(scrollYProgress, [0.68, 0.76, 0.90, 0.98], [0, 1, 1, 0]);
+  // Step 3 [0.56 - 0.98]: Smooth and Chilled Cream
+  const opacityCream = useTransform(scrollYProgress, [0.56, 0.64, 0.90, 0.98], [0, 1, 1, 0]);
+  const yCream = useTransform(scrollYProgress, [0.56, 0.64, 0.90, 0.98], [30, 0, 0, -30]);
+  const lineCream = useTransform(scrollYProgress, [0.56, 0.64, 0.90, 0.98], [0, 1, 1, 0]);
 
   const opacityTitle = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
 
