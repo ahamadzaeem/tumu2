@@ -394,43 +394,55 @@ export default function LocationsClient() {
 
           </div>
 
-          {/* Store Gallery Visuals */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
-            <div className="relative aspect-[16/10] rounded-3xl sm:rounded-[32px] overflow-hidden shadow-lg border border-black/10 group">
-              <Image
-                src="/images/tumu/formats/kiosk_elevation.jpg"
-                alt="TUMU Mall Kiosk Elevation Dubai"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6">
-                <span className="text-xs font-black uppercase tracking-wider text-[#FF758F] mb-1 block">
-                  Store Concept
-                </span>
-                <h4 className="text-xl font-black text-white uppercase tracking-tight">
-                  High-Impact Mall Kiosks
-                </h4>
+          {/* Store Gallery Visuals: Horizontal Scroll (2 per screen on desktop) */}
+          <div className="flex gap-6 sm:gap-8 overflow-x-auto snap-x snap-mandatory pb-4 scrollbar-thin scrollbar-thumb-[#162B3A]/20 scrollbar-track-transparent">
+            {(locations.length > 0
+              ? locations.map((loc, idx) => ({
+                  id: loc.id,
+                  image:
+                    loc.image ||
+                    (idx % 2 === 0
+                      ? "/images/tumu/formats/kiosk_elevation.jpg"
+                      : "/images/tumu/formats/outlet_counter.jpg"),
+                  eyebrow: `${loc.city} • ${loc.country || "UAE"}`,
+                  title: loc.name,
+                }))
+              : [
+                  {
+                    id: "concept-1",
+                    image: "/images/tumu/formats/kiosk_elevation.jpg",
+                    eyebrow: "Store Concept",
+                    title: "High-Impact Mall Kiosks",
+                  },
+                  {
+                    id: "concept-2",
+                    image: "/images/tumu/formats/outlet_counter.jpg",
+                    eyebrow: "Aesthetic Design",
+                    title: "Minimalist Japanese Architecture",
+                  },
+                ]
+            ).map((item) => (
+              <div
+                key={item.id}
+                className="relative aspect-[16/10] w-[85%] md:w-[calc(50%-16px)] shrink-0 snap-start rounded-3xl sm:rounded-[32px] overflow-hidden shadow-lg border border-black/10 group"
+              >
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <span className="text-xs font-black uppercase tracking-wider text-[#FF758F] mb-1 block">
+                    {item.eyebrow}
+                  </span>
+                  <h4 className="text-xl font-black text-white uppercase tracking-tight">
+                    {item.title}
+                  </h4>
+                </div>
               </div>
-            </div>
-
-            <div className="relative aspect-[16/10] rounded-3xl sm:rounded-[32px] overflow-hidden shadow-lg border border-black/10 group">
-              <Image
-                src="/images/tumu/formats/outlet_counter.jpg"
-                alt="TUMU Boutique Barista Counter Dubai"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6">
-                <span className="text-xs font-black uppercase tracking-wider text-[#FF758F] mb-1 block">
-                  Aesthetic Design
-                </span>
-                <h4 className="text-xl font-black text-white uppercase tracking-tight">
-                  Minimalist Japanese Architecture
-                </h4>
-              </div>
-            </div>
+            ))}
           </div>
 
         </div>
