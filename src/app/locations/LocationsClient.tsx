@@ -118,7 +118,7 @@ export default function LocationsClient() {
             className="lg:col-span-6 flex flex-col items-start"
           >
             <div className="flex items-center gap-2 mb-3">
-              <span className="font-black text-xs sm:text-sm uppercase tracking-[0.25em] text-[#DB3E59]">
+              <span className="font-heading font-black text-xs sm:text-sm uppercase tracking-[0.25em] text-[#DB3E59]">
                 {lp.eyebrow || "STORE LOCATOR"}
               </span>
             </div>
@@ -336,7 +336,7 @@ export default function LocationsClient() {
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20">
           
           <div className="flex flex-col items-start mb-12 sm:mb-16">
-            <span className="font-black text-xs sm:text-sm uppercase tracking-[0.25em] text-[#DB3E59] mb-3">
+            <span className="font-heading font-black text-xs sm:text-sm uppercase tracking-[0.25em] text-[#DB3E59] mb-3">
               WHAT TO EXPECT
             </span>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#162B3A]">
