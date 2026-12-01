@@ -92,7 +92,7 @@ export default function OurStoryClient() {
         {/* Background Composition */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
-            src="/images/tumu/story_section_2.png"
+            src="/images/tumu/story_chef_ren_bg.jpg"
             alt="Japanese Pastry Artist Chef Ren - TUMU Japanese Cream Desserts"
             fill
             className="object-cover object-center"
