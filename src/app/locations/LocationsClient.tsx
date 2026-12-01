@@ -19,9 +19,9 @@ import {
   Store,
   Compass,
   CheckCircle2,
-  Coffee,
+  Snowflake,
   Flame,
-  Award
+  ShoppingBag
 } from "lucide-react";
 
 export default function LocationsClient() {
@@ -458,7 +458,7 @@ export default function LocationsClient() {
 
             <div className="p-8 sm:p-10 rounded-3xl bg-white border border-black/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col items-start">
               <div className="w-14 h-14 rounded-2xl bg-[#79D2D9]/20 text-[#162B3A] flex items-center justify-center mb-6">
-                <Coffee className="w-7 h-7" />
+                <Snowflake className="w-7 h-7" />
               </div>
               <span className="text-xs font-black uppercase tracking-[0.2em] text-[#162B3A] mb-2">
                 COLD &amp; VELVETY
@@ -473,7 +473,7 @@ export default function LocationsClient() {
 
             <div className="p-8 sm:p-10 rounded-3xl bg-white border border-black/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col items-start">
               <div className="w-14 h-14 rounded-2xl bg-[#162B3A]/10 text-[#162B3A] flex items-center justify-center mb-6">
-                <Award className="w-7 h-7" />
+                <ShoppingBag className="w-7 h-7" />
               </div>
               <span className="text-xs font-black uppercase tracking-[0.2em] text-[#DB3E59] mb-2">
                 DESSERT ON THE GO
