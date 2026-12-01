@@ -52,7 +52,7 @@ export default function OurStoryClient() {
         {/* Background Composition */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
-            src="/images/tumu/story_section_1.png"
+            src="/images/tumu/story_hero_bg.jpg"
             alt="FIVE YEARS OF MIXING, BAKING, TESTING & DREAMING - TUMU Story"
             fill
             className="object-cover object-center"
