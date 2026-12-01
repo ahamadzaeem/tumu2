@@ -193,14 +193,26 @@ export default function FranchisePage() {
       <Header />
 
       {/* ─── SECTION 1: HERO (WHO SAYS NO TO A VIRAL FRANCHISE?) ─── */}
-      <section className="relative w-full bg-[#FAF4E7] overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 lg:pb-24">
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section className="relative w-full min-h-[620px] sm:min-h-[700px] lg:min-h-[780px] bg-[#FAF4E7] overflow-hidden flex items-center pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 lg:pb-24">
+        {/* Full-bleed Background Composition */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src="/images/tumu/formats/franchise_hero_bg.jpg"
+            alt="TUMU Kiosk Franchise Opportunity"
+            fill
+            className="object-cover object-right"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF4E7] via-[#FAF4E7]/80 to-transparent lg:hidden" />
+        </div>
+
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20">
           {/* Left Column: Franchise Headline & CTA */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="lg:col-span-6 flex flex-col items-start"
+            className="max-w-[540px] flex flex-col items-start"
           >
             <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-black uppercase tracking-tight leading-[0.94] mb-5">
               <span className="block text-[#162B3A]">{franchiseHero.headingLine1 || "WHO SAYS NO"}</span>
@@ -221,25 +233,6 @@ export default function FranchisePage() {
                 {franchiseHero.buttonText || "Get Franchise Profile"}
               </PillButton>
             </a>
-          </motion.div>
-
-          {/* Right Column: Rounded Kiosk Store Composition */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, x: 30 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-            className="lg:col-span-6 relative flex items-center justify-center"
-          >
-            <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-3xl sm:rounded-[36px] overflow-hidden shadow-2xl border-2 border-white/60 group">
-              <Image
-                src="/images/tumu/formats/kiosk_hero_store.jpg"
-                alt="TUMU Kiosk Franchise Opportunity"
-                fill
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#162B3A]/20 via-transparent to-transparent pointer-events-none" />
-            </div>
           </motion.div>
         </div>
       </section>
