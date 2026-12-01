@@ -158,6 +158,10 @@ export default function LocationsClient() {
             {/* Solid Brand Teal Finger/Capsule Shape Behind Outlet */}
             <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[460px] sm:w-[620px] lg:w-[760px] h-[170px] sm:h-[220px] lg:h-[260px] bg-[#28B4AB] rounded-full rotate-[24deg] pointer-events-none z-0" />
 
+            {/* Ground Contact Shadow at Base of Outlet */}
+            <div className="absolute left-1/2 -translate-x-1/2 bottom-2 sm:bottom-3 w-[78%] max-w-[500px] h-10 sm:h-12 bg-[#162B3A]/25 rounded-[100%] blur-xl pointer-events-none z-[5]" />
+            <div className="absolute left-1/2 -translate-x-1/2 bottom-4 sm:bottom-5 w-[60%] max-w-[380px] h-5 sm:h-6 bg-[#162B3A]/30 rounded-[100%] blur-md pointer-events-none z-[5]" />
+
             <div className="relative z-10 w-full aspect-[772/650] max-w-[620px]">
               <Image
                 src="/images/tumu/formats/kiosk_hero_cutout.png"
