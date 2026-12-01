@@ -80,7 +80,7 @@ export default function FranchisePage() {
 
   const galleryItems = React.useMemo(() => {
     const f1 = getFormatGallery("kiosk_1", [0, 2]);
-    const f2 = getFormatGallery("kiosk_2", [3, 4, 5]);
+    const f2 = getFormatGallery("kiosk_2", [3, 5]);
     const f3 = getFormatGallery("store", [6, 7]);
     const f4 = getFormatGallery("truck", [8]);
     return [...f1, ...f2, ...f3, ...f4];
