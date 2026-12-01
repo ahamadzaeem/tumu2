@@ -225,7 +225,7 @@ export default function FranchisePage() {
 
             <div className="w-12 h-1 bg-[#DB3E59] mb-6" />
 
-            <p className="text-[#162B3A]/85 font-semibold text-base sm:text-lg leading-relaxed max-w-[500px] mb-8">
+            <p className="text-[#162B3A]/85 font-semibold text-base sm:text-lg leading-relaxed max-w-[380px] sm:max-w-[400px] lg:max-w-[420px] mb-8">
               {franchiseHero.description || "Bring the Japan-made TUMU experience to your market and become part of a brand people love and remember. With simple operations, attractive profit potential, and appeal across all age groups, TUMU is designed to fit into high-traffic locations and everyday destinations."}
             </p>
 
