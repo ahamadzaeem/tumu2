@@ -182,8 +182,8 @@ export default function LocationsClient() {
           
           {/* Header & Country Selector (PappaRoti-inspired clean layout) */}
           <div className="mb-8 sm:mb-10">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-[#162B3A] tracking-tight mb-5">
-              Find a TUMU near you.
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black uppercase text-[#162B3A] tracking-tight mb-5">
+              FIND A TUMU NEAR YOU.
             </h2>
 
             {/* Country Selector Tabs with Bottom Divider */}
