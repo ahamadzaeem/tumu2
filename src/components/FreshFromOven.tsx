@@ -35,10 +35,12 @@ export default function FreshFromOven() {
       {/* Left Content Column */}
       <div className="w-full lg:w-[48%] flex flex-col justify-center px-6 sm:px-12 lg:pl-[8vw] lg:pr-10 py-16 sm:py-20 z-20 bg-[#F8F4EC] lg:bg-transparent">
         <h2 className="text-[44px] sm:text-[56px] lg:text-[70px] font-black tracking-tight leading-[0.93] uppercase mb-6 text-[#162B3A]">
-          {fresh.headlineLine1 || "BAKED"} <span className="text-[#DB3E59]">TO</span><br />
+          {fresh.headlineLine1 || "BAKED"} TO<br />
           {fresh.headlineLine2 || "PERFECTION"}<br />
-          {fresh.headlineLine3 || "FILLED"} <span className="text-[#DB3E59]">WITH</span><br />
-          <span className="text-[#DB3E59]">{fresh.headlineLine4 || "HAPPINESS"}</span>
+          <span className="text-[#DB3E59]">
+            {fresh.headlineLine3 || "FILLED"} WITH<br />
+            {fresh.headlineLine4 || "HAPPINESS"}
+          </span>
         </h2>
 
         <p className="font-sans text-[#162B3A] text-sm sm:text-base lg:text-[17px] font-bold leading-relaxed max-w-[410px] mb-8">
