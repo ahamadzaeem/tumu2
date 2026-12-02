@@ -222,7 +222,7 @@ export default function FranchisePage() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="max-w-[540px] flex flex-col items-start"
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-black uppercase tracking-tight leading-[0.94] mb-5">
+            <h1 className="text-3xl sm:text-4xl lg:text-[52px] font-black uppercase tracking-tight leading-[0.94] mb-5">
               <span className="block text-[#162B3A]">{franchiseHero.headingLine1 === "WHO SAYS NO" || !franchiseHero.headingLine1 ? "WHO SAYS" : franchiseHero.headingLine1}</span>
               <span className="block text-[#DB3E59]">{franchiseHero.headingLine2 === "TO A VIRAL" || !franchiseHero.headingLine2 ? "NO TO A VIRAL" : franchiseHero.headingLine2}</span>
               <span className="block text-[#162B3A]">
