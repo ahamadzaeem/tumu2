@@ -489,7 +489,7 @@ export default function LocationsClient() {
           </h2>
 
           <p className="text-white/80 font-medium text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed uppercase">
-            BRING TUMU TO YOUR REGION OR MAKE YOUR CELEBRATIONS SWEETER WITH OUR CATERING EXPERIENCE
+            BRING TUMU TO YOUR REGION OR MAKE YOUR CELEBRATIONS SWEETER WITH OUR CATERING EXPERIENCE.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
