@@ -134,11 +134,11 @@ export default function Footer() {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-[#162B3A]/70">
           <div>{general.copyrightText}</div>
           <div className="flex items-center gap-4">
-            <Link href="/contact" className="hover:text-[#DB3E59] transition-colors">
+            <Link href="/privacy-policy" className="hover:text-[#DB3E59] transition-colors">
               Privacy Policy
             </Link>
             <span>|</span>
-            <Link href="/contact" className="hover:text-[#DB3E59] transition-colors">
+            <Link href="/terms" className="hover:text-[#DB3E59] transition-colors">
               Terms
             </Link>
           </div>
