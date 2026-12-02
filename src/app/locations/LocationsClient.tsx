@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -21,7 +21,9 @@ import {
   CheckCircle2,
   Snowflake,
   Flame,
-  ShoppingBag
+  ShoppingBag,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 
 export default function LocationsClient() {
@@ -30,6 +32,16 @@ export default function LocationsClient() {
   const [activeLocationId, setActiveLocationId] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [content, setContent] = useState(getSiteContent());
+  const galleryRef = useRef<HTMLDivElement>(null);
+
+  const scrollGallery = (dir: "left" | "right") => {
+    if (!galleryRef.current) return;
+    const amount = galleryRef.current.clientWidth * 0.52;
+    galleryRef.current.scrollBy({
+      left: dir === "left" ? -amount : amount,
+      behavior: "smooth",
+    });
+  };
 
   useEffect(() => {
     fetch("/api/cms")
@@ -398,53 +410,70 @@ export default function LocationsClient() {
 
           </div>
 
-          {/* Store Gallery Visuals: Horizontal Scroll (2 per screen on desktop, no text overlay) */}
-          <div className="flex gap-6 sm:gap-8 overflow-x-auto snap-x snap-mandatory pb-4 scrollbar-thin scrollbar-thumb-[#162B3A]/20 scrollbar-track-transparent">
-            {(locations.length > 0
-              ? locations.map((loc, idx) => ({
-                  id: loc.id,
-                  image:
-                    loc.image ||
-                    (idx % 2 === 0
-                      ? "/images/tumu/formats/kiosk1_exterior.jpg"
-                      : "/images/tumu/formats/outlet_counter.jpg"),
-                  alt: loc.name,
-                }))
-              : [
-                  {
-                    id: "outlet-1",
-                    image: "/images/tumu/formats/kiosk1_exterior.jpg",
-                    alt: "TUMU Outlet 1",
-                  },
-                  {
-                    id: "outlet-2",
-                    image: "/images/tumu/formats/outlet_counter.jpg",
-                    alt: "TUMU Outlet 2",
-                  },
-                  {
-                    id: "outlet-3",
-                    image: "/images/tumu/formats/outlet_storefront.jpg",
-                    alt: "TUMU Outlet 3",
-                  },
-                  {
-                    id: "outlet-4",
-                    image: "/images/tumu/formats/kiosk_perspective.jpg",
-                    alt: "TUMU Outlet 4",
-                  },
-                ]
-            ).map((item) => (
-              <div
-                key={item.id}
-                className="relative aspect-[16/10] w-[85%] md:w-[calc(50%-16px)] shrink-0 snap-start rounded-3xl sm:rounded-[32px] overflow-hidden shadow-lg border border-black/10 group"
-              >
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
-              </div>
-            ))}
+          {/* Store Gallery Visuals: 4 Format Types, 2 per screen, with Left/Right Arrow Buttons */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => scrollGallery("left")}
+              aria-label="Scroll left"
+              className="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-white text-[#162B3A] border border-black/10 shadow-lg hover:bg-[#DB3E59] hover:text-white transition-all absolute -left-5 top-[42%] -translate-y-1/2 z-20 cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollGallery("right")}
+              aria-label="Scroll right"
+              className="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-white text-[#162B3A] border border-black/10 shadow-lg hover:bg-[#DB3E59] hover:text-white transition-all absolute -right-5 top-[42%] -translate-y-1/2 z-20 cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+
+            <div
+              ref={galleryRef}
+              className="flex gap-6 sm:gap-8 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar scroll-smooth"
+            >
+              {[
+                {
+                  id: "format-1",
+                  image: "/images/tumu/formats/kiosk1_exterior.jpg",
+                  name: "TUMU Premium Island",
+                },
+                {
+                  id: "format-2",
+                  image: "/images/tumu/formats/kiosk_perspective.jpg",
+                  name: "TUMU Express Stop",
+                },
+                {
+                  id: "format-3",
+                  image: "/images/tumu/formats/outlet_storefront.jpg",
+                  name: "TUMU Experience Store",
+                },
+                {
+                  id: "format-4",
+                  image: "/images/tumu/formats/truck_trailer.jpg",
+                  name: "TUMU Go – Mobile Truck",
+                },
+              ].map((item) => (
+                <div
+                  key={item.id}
+                  className="w-[85%] md:w-[calc(50%-16px)] shrink-0 snap-start flex flex-col"
+                >
+                  <div className="relative aspect-[16/10] w-full rounded-3xl sm:rounded-[32px] overflow-hidden shadow-lg border border-black/10 group">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                  </div>
+                  <h4 className="mt-3 px-1 text-base sm:text-lg font-black uppercase tracking-tight text-[#162B3A]">
+                    {item.name}
+                  </h4>
+                </div>
+              ))}
+            </div>
           </div>
 
         </div>
