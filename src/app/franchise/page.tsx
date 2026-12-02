@@ -636,7 +636,7 @@ export default function FranchisePage() {
             <div className="w-12 h-1 bg-[#DB3E59] mb-5" />
 
             <p className="text-[#162B3A]/85 font-semibold text-sm sm:text-base leading-relaxed max-w-[500px] mb-6">
-              From day one to every day after. TUMU stands by you with continuous, hands-on support beyond training, every step of your franchise journey
+              From day one to every day after. TUMU stands by you with continuous, hands-on support beyond training, every step of your franchise journey.
             </p>
 
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-black/5 shadow-sm w-full">
