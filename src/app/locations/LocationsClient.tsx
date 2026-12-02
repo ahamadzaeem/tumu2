@@ -28,7 +28,7 @@ import {
 
 export default function LocationsClient() {
   const [locations, setLocations] = useState<StoreLocation[]>([]);
-  const [selectedCountry, setSelectedCountry] = useState<string>("UAE");
+  const [selectedCountry, setSelectedCountry] = useState<string>("India");
   const [activeLocationId, setActiveLocationId] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [content, setContent] = useState(getSiteContent());
@@ -81,11 +81,8 @@ export default function LocationsClient() {
 
   const countries = Array.from(
     new Set([
-      "UAE",
       "India",
-      "UK",
-      "Japan",
-      ...locations.map((l) => l.country || "UAE"),
+      ...locations.map((l) => l.country || "India"),
     ])
   );
 
@@ -198,8 +195,8 @@ export default function LocationsClient() {
               FIND A TUMU NEAR YOU.
             </h2>
 
-            {/* Country Selector Tabs with Bottom Divider */}
-            <div className="flex flex-wrap items-center gap-6 border-b border-[#162B3A]/20 pb-3">
+            {/* Country Selector Tabs with Horizontal Scroll & Bottom Divider */}
+            <div className="flex items-center gap-6 border-b border-[#162B3A]/20 pb-3 overflow-x-auto no-scrollbar whitespace-nowrap">
               {countries.map((country) => {
                 const isActiveCountry = country === selectedCountry;
                 const count = locations.filter((l) => (l.country || "UAE") === country).length;
@@ -404,7 +401,7 @@ export default function LocationsClient() {
                 SWEET. SIMPLE. MADE TO MOVE WITH YOU
               </h3>
               <p className="text-sm font-medium text-[#162B3A]/70 leading-relaxed">
-                TUMU’s custom designed packaging makes every bite mess free and easy to enjoy on the go
+                TUMU’s custom designed packaging makes every bite mess free and easy to enjoy on the go.
               </p>
             </div>
 

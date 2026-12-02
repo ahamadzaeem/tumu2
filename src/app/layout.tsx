@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Preloader from "@/components/Preloader";
+import CookieBanner from "@/components/CookieBanner";
 import SmoothScroll from "@/components/SmoothScroll";
 
 const titanOne = localFont({
@@ -187,6 +188,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#F8F4EC] text-[#162B3A] font-sans selection:bg-[#DB3E59] selection:text-white">
         <Preloader />
         <SmoothScroll>{children}</SmoothScroll>
+        <CookieBanner />
       </body>
     </html>
   );

@@ -54,7 +54,7 @@ export default function ContactPage() {
       country: "INDIA",
       role: "Asia-Pacific Office",
       city: "Bengaluru",
-      address: "Starhub Food Works Pvt Ltd, No.1, BC, 212, East of NGEF, Kasturi Nagar, Bengaluru 560043",
+      address: "Starhub Food Works Pvt Ltd, No.1, BC, 212, East of NGEF, Kasturi Nagar, Bengaluru , Karnataka, India . 560043",
       emails: ["franchise@tumuofficial.com", "media@tumuofficial.com"],
     },
     {

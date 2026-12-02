@@ -223,8 +223,8 @@ export default function FranchisePage() {
             className="max-w-[540px] flex flex-col items-start"
           >
             <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-black uppercase tracking-tight leading-[0.94] mb-5">
-              <span className="block text-[#162B3A]">{franchiseHero.headingLine1 || "WHO SAYS NO"}</span>
-              <span className="block text-[#DB3E59]">{franchiseHero.headingLine2 || "TO A VIRAL"}</span>
+              <span className="block text-[#162B3A]">{franchiseHero.headingLine1 === "WHO SAYS NO" || !franchiseHero.headingLine1 ? "WHO SAYS" : franchiseHero.headingLine1}</span>
+              <span className="block text-[#DB3E59]">{franchiseHero.headingLine2 === "TO A VIRAL" || !franchiseHero.headingLine2 ? "NO TO A VIRAL" : franchiseHero.headingLine2}</span>
               <span className="block text-[#162B3A]">
                 {(franchiseHero.headingLine3 || "FRANCHISE?").replace(/\?$/, "")}?
               </span>
