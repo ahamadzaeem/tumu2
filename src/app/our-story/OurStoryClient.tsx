@@ -95,7 +95,7 @@ export default function OurStoryClient() {
             src="/images/tumu/story_chef_ren_bg.jpg"
             alt="Japanese Pastry Artist Chef Ren - TUMU Japanese Cream Desserts"
             fill
-            className="object-cover object-left sm:object-center translate-x-28 sm:translate-x-0"
+            className="object-cover object-right sm:object-center -translate-x-28 sm:translate-x-0"
             priority
             unoptimized
           />
