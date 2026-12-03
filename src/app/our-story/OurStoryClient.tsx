@@ -55,7 +55,7 @@ export default function OurStoryClient() {
             src="/images/tumu/story_hero_bg.jpg"
             alt="FIVE YEARS OF MIXING, BAKING, TESTING & DREAMING - TUMU Story"
             fill
-            className="object-cover object-center"
+            className="object-cover object-left sm:object-center translate-x-28 sm:translate-x-0"
             priority
             unoptimized
           />
@@ -95,7 +95,7 @@ export default function OurStoryClient() {
             src="/images/tumu/story_chef_ren_bg.jpg"
             alt="Japanese Pastry Artist Chef Ren - TUMU Japanese Cream Desserts"
             fill
-            className="object-cover object-center"
+            className="object-cover object-left sm:object-center translate-x-28 sm:translate-x-0"
             priority
             unoptimized
           />
@@ -152,7 +152,7 @@ export default function OurStoryClient() {
             src="/images/tumu/story_section_3.png"
             alt="80% Japanese Ingredients - TUMU Story"
             fill
-            className="object-cover object-center"
+            className="object-cover object-left sm:object-center translate-x-28 sm:translate-x-0"
             priority
             unoptimized
           />
