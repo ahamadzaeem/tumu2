@@ -152,7 +152,7 @@ export default function OurStoryClient() {
             src="/images/tumu/story_section_3.png"
             alt="80% Japanese Ingredients - TUMU Story"
             fill
-            className="object-cover object-left sm:object-center"
+            className="object-cover object-[32%_center] sm:object-center"
             priority
             unoptimized
           />
