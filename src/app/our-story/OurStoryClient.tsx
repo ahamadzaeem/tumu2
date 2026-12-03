@@ -165,7 +165,7 @@ export default function OurStoryClient() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="max-w-[440px] sm:max-w-[460px] lg:max-w-[480px] flex flex-col items-start"
+            className="max-w-[230px] sm:max-w-[460px] lg:max-w-[480px] flex flex-col items-start"
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[52px] font-black uppercase tracking-tight leading-[1.02] mb-4 text-[#E52D50]">
               {story.section3?.heading || "80% JAPANESE INGREDIENTS DELICIOUSLY TUMU!"}
