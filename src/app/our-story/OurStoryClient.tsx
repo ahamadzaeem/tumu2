@@ -95,7 +95,7 @@ export default function OurStoryClient() {
             src="/images/tumu/story_chef_ren_bg.jpg"
             alt="Japanese Pastry Artist Chef Ren - TUMU Japanese Cream Desserts"
             fill
-            className="object-cover object-right sm:object-center"
+            className="object-cover object-[68%_center] sm:object-center"
             priority
             unoptimized
           />
@@ -108,7 +108,7 @@ export default function OurStoryClient() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="max-w-[420px] sm:max-w-[460px] lg:max-w-[490px] xl:max-w-[510px] flex flex-col items-start"
+            className="max-w-[230px] sm:max-w-[460px] lg:max-w-[490px] xl:max-w-[510px] flex flex-col items-start"
           >
             <span className="font-heading text-sm sm:text-base uppercase tracking-[0.25em] text-[#DB3E59] mb-2 sm:mb-3 font-black">
               {story.section2?.eyebrow || "THE ARTIST BEHIND TUMU"}
