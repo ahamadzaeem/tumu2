@@ -48,9 +48,21 @@ export default function OurStoryClient() {
       <Header />
 
       {/* ─── SECTION 1: FIVE YEARS OF MIXING, BAKING, TESTING & DREAMING ─── */}
-      <section className="relative w-full sm:min-h-[720px] lg:min-h-[820px] bg-[#FAF4E7] overflow-hidden flex flex-col sm:flex-row sm:items-center pt-24 pb-0 sm:py-20 lg:pt-28 lg:pb-20">
+      <section className="relative w-full min-h-[640px] sm:min-h-[720px] lg:min-h-[820px] bg-[#FAF4E7] overflow-hidden flex items-center pt-24 pb-16 lg:pt-28 lg:pb-20">
+        {/* Background Composition */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src="/images/tumu/story_hero_bg.jpg"
+            alt="FIVE YEARS OF MIXING, BAKING, TESTING & DREAMING - TUMU Story"
+            fill
+            className="object-cover object-center"
+            priority
+            unoptimized
+          />
+        </div>
+
         {/* Text Overlay */}
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20 pb-8 sm:pb-0">
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -73,36 +85,24 @@ export default function OurStoryClient() {
             </div>
           </motion.div>
         </div>
-
-        {/* Background Composition (Below text on mobile, full-bleed on desktop) */}
-        <div className="relative w-full h-[260px] sm:h-full sm:absolute sm:inset-0 z-0 pointer-events-none">
-          <Image
-            src="/images/tumu/story_hero_bg.jpg"
-            alt="FIVE YEARS OF MIXING, BAKING, TESTING & DREAMING - TUMU Story"
-            fill
-            className="object-cover object-right sm:object-center"
-            priority
-            unoptimized
-          />
-        </div>
       </section>
 
       {/* ─── SECTION 2: BLUE BG TUMU IMAGE (JAPANESE PASTRY ARTIST | CHEF REN) ─── */}
-      <section className="relative w-full sm:min-h-[720px] lg:min-h-[820px] bg-[#79D2D9] overflow-hidden flex flex-col sm:flex-row sm:items-center pt-12 pb-0 sm:py-16 lg:py-20">
-        {/* Background Composition (Below text on mobile, full-bleed on desktop) */}
-        <div className="order-2 sm:order-none relative w-full h-[280px] sm:h-full sm:absolute sm:inset-0 z-0 pointer-events-none">
+      <section className="relative w-full min-h-[620px] sm:min-h-[720px] lg:min-h-[820px] bg-[#79D2D9] overflow-hidden flex items-center py-16 lg:py-20">
+        {/* Background Composition */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/images/tumu/story_chef_ren_bg.jpg"
             alt="Japanese Pastry Artist Chef Ren - TUMU Japanese Cream Desserts"
             fill
-            className="object-cover object-left sm:object-center"
+            className="object-cover object-center"
             priority
             unoptimized
           />
         </div>
 
         {/* Text Overlay (Right Aligned, shifted right away from the pistachio pastry design) */}
-        <div className="order-1 sm:order-none relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 xl:pr-14 pb-6 sm:pb-0 flex justify-end">
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 xl:pr-14 flex justify-end">
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -142,18 +142,6 @@ export default function OurStoryClient() {
             </div>
           </motion.div>
         </div>
-
-        {/* Background Composition (Below text on mobile, full-bleed on desktop) */}
-        <div className="relative w-full h-[260px] sm:h-full sm:absolute sm:inset-0 z-0 pointer-events-none">
-          <Image
-            src="/images/tumu/story_hero_bg.jpg"
-            alt="FIVE YEARS OF MIXING, BAKING, TESTING & DREAMING - TUMU Story"
-            fill
-            className="object-cover object-right sm:object-center"
-            priority
-            unoptimized
-          />
-        </div>
       </section>
 
       {/* ─── SECTION 3: 80% JAPANESE INGREDIENTS. DELICIOUSLY TUMU! ─── */}
@@ -177,7 +165,7 @@ export default function OurStoryClient() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="max-w-[440px] sm:max-w-[460px] lg:max-w-[480px] flex flex-col items-start bg-[#FACDD1]/90 sm:bg-transparent p-6 sm:p-0 rounded-3xl backdrop-blur-sm sm:backdrop-blur-none"
+            className="max-w-[440px] sm:max-w-[460px] lg:max-w-[480px] flex flex-col items-start"
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[52px] font-black uppercase tracking-tight leading-[1.02] mb-4 text-[#E52D50]">
               {story.section3?.heading || "80% JAPANESE INGREDIENTS DELICIOUSLY TUMU!"}
@@ -204,18 +192,6 @@ export default function OurStoryClient() {
               </Link>
             </div>
           </motion.div>
-        </div>
-
-        {/* Background Composition (Below text on mobile, full-bleed on desktop) */}
-        <div className="relative w-full h-[260px] sm:h-full sm:absolute sm:inset-0 z-0 pointer-events-none">
-          <Image
-            src="/images/tumu/story_hero_bg.jpg"
-            alt="FIVE YEARS OF MIXING, BAKING, TESTING & DREAMING - TUMU Story"
-            fill
-            className="object-cover object-right sm:object-center"
-            priority
-            unoptimized
-          />
         </div>
       </section>
 
