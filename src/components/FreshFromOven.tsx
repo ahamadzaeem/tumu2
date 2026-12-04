@@ -34,7 +34,7 @@ export default function FreshFromOven() {
     <section className="relative w-full min-h-[600px] lg:min-h-[720px] flex flex-col lg:flex-row bg-[#F8F4EC] overflow-hidden">
       {/* Left Content Column */}
       <div className="w-full lg:w-[48%] flex flex-col justify-center px-6 sm:px-12 lg:pl-[8vw] lg:pr-10 py-16 sm:py-20 z-20 bg-[#F8F4EC] lg:bg-transparent">
-        <h2 className="text-[44px] sm:text-[56px] lg:text-[70px] font-black tracking-tight leading-[0.93] uppercase mb-6 text-[#162B3A]">
+        <h2 className="text-[44px] sm:text-[56px] lg:text-[50px] xl:text-[70px] font-black tracking-tight leading-[0.93] uppercase mb-6 text-[#162B3A]">
           {fresh.headlineLine1 || "BAKED"} TO<br />
           {fresh.headlineLine2 || "PERFECTION"}<br />
           <span className="text-[#DB3E59]">
@@ -43,7 +43,7 @@ export default function FreshFromOven() {
           </span>
         </h2>
 
-        <p className="font-sans text-[#162B3A] text-sm sm:text-base lg:text-[17px] font-bold leading-relaxed max-w-[410px] mb-8">
+        <p className="font-sans text-[#162B3A] text-sm sm:text-base lg:text-[15px] xl:text-[17px] font-bold leading-relaxed max-w-[320px] xl:max-w-[410px] mb-8">
           {(() => {
             const desc =
               fresh.description ||
