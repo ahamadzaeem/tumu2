@@ -55,7 +55,7 @@ export default function OurStoryClient() {
             src="/images/tumu/story_hero_bg.jpg"
             alt="FIVE YEARS OF MIXING, BAKING, TESTING & DREAMING - TUMU Story"
             fill
-            className="object-cover object-left sm:object-center"
+            className="object-cover object-[32%_center] sm:object-center"
             priority
             unoptimized
           />
