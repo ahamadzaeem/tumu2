@@ -67,7 +67,7 @@ export default function OurStoryClient() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="max-w-[240px] sm:max-w-[560px] lg:max-w-[640px] flex flex-col items-start"
+            className="max-w-[240px] sm:max-w-[400px] lg:max-w-[440px] xl:max-w-[640px] flex flex-col items-start"
           >
             <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-black uppercase tracking-tight leading-[1.05] mb-6 text-[#162B3A]">
               {story.section1?.heading || "FIVE YEARS OF MIXING, BAKING, TESTING & DREAMING"}
@@ -165,7 +165,7 @@ export default function OurStoryClient() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="max-w-[230px] sm:max-w-[360px] md:max-w-[380px] lg:max-w-[480px] flex flex-col items-start"
+            className="max-w-[230px] sm:max-w-[360px] md:max-w-[380px] lg:max-w-[380px] xl:max-w-[480px] flex flex-col items-start"
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[52px] font-black uppercase tracking-tight leading-[1.02] mb-4 text-[#E52D50]">
               {story.section3?.heading || "80% JAPANESE INGREDIENTS DELICIOUSLY TUMU!"}
