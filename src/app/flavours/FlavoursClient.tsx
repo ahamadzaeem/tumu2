@@ -641,7 +641,7 @@ export default function FlavoursClient() {
             <div 
               key={flavor.id} 
               style={{ backgroundColor: bgHex }}
-              className="group relative rounded-[48px] sm:rounded-[120px] p-3 sm:p-8 pb-7 sm:pb-16 pt-14 sm:pt-28 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] transition-all duration-500 hover:-translate-y-2 flex flex-col items-center text-center border-none mt-14 sm:mt-28"
+              className="group relative w-full max-w-[300px] mx-auto rounded-[48px] sm:rounded-[120px] p-3 sm:p-8 pb-7 sm:pb-16 pt-14 sm:pt-28 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] transition-all duration-500 hover:-translate-y-2 flex flex-col items-center text-center border-none mt-14 sm:mt-28"
             >
               {/* Product Image popping out of the card */}
               <div className="absolute -top-14 sm:-top-32 w-full flex justify-center h-[170px] sm:h-[360px] z-20">
