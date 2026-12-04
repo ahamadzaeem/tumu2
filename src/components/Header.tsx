@@ -241,7 +241,7 @@ export default function Header() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`group flex items-center justify-between py-3.5 border-b border-[#162B3A]/8 transition-colors duration-200 ${
+                      className={`group flex items-center justify-between py-3.5 md:py-5 border-b border-[#162B3A]/8 transition-colors duration-200 ${
                         isActive ? "text-[#DB3E59]" : "text-[#162B3A] hover:text-[#DB3E59]"
                       }`}
                     >
@@ -249,7 +249,7 @@ export default function Header() {
                         <span className="font-mono text-xs font-bold text-[#162B3A]/30 group-hover:text-[#DB3E59]/60 transition-colors">
                           {item.num}
                         </span>
-                        <span className="text-[26px] sm:text-[30px] font-black tracking-tight uppercase leading-none">
+                        <span className="text-[26px] sm:text-[34px] md:text-[42px] lg:text-[48px] font-black tracking-tight uppercase leading-none">
                           {item.label}
                         </span>
                       </div>
