@@ -117,6 +117,15 @@ export default function LocationsClient() {
 
       {/* ─── SECTION 1: HERO (COME FIND US IN PERSON) ─── */}
       <section className="relative w-full min-h-[660px] sm:min-h-[740px] lg:min-h-[820px] bg-[#FAF4E7] overflow-hidden flex items-center pt-24 sm:pt-28 lg:pt-32 border-b border-[#162B3A]/5">
+        {/* Brand Backdrop Elements (Responsive across Mobile, iPad, Desktop) */}
+        <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+          <div className="absolute -top-16 -left-24 w-[280px] sm:w-[420px] lg:w-[540px] h-[90px] sm:h-[130px] lg:h-[160px] bg-[#DB3E59]/10 rounded-full rotate-[-22deg]" />
+          <div className="absolute bottom-8 -left-16 w-[220px] sm:w-[340px] lg:w-[420px] h-[70px] sm:h-[100px] lg:h-[120px] bg-[#28B4AB]/10 rounded-full rotate-[18deg]" />
+          <span className="hidden sm:block absolute right-[6%] top-[14%] text-[120px] lg:text-[180px] font-black text-[#162B3A]/[0.03] select-none leading-none">
+            ツム
+          </span>
+        </div>
+
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center z-10 relative">
           
           {/* Left Text Overlay */}
