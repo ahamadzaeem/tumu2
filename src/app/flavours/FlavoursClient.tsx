@@ -630,7 +630,7 @@ export default function FlavoursClient() {
         </div>
 
         {/* Flavors Grid: 2 in a row on phone, 4 on desktop */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 lg:gap-8 pt-4 sm:pt-6">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 pt-4 sm:pt-6">
           {filteredFlavors.map((flavor) => {
             const bgHex = extractFlavorHex(flavor.color);
             const light = isLightHex(bgHex);
