@@ -137,7 +137,7 @@ export default function Header() {
 
         {/* ─── FLOATING PILL NAV BAR (STRICTLY CENTERED HORIZONTALLY) ─── */}
         <nav
-          className={`pointer-events-auto hidden md:flex items-center gap-4 md:gap-5 lg:gap-7 bg-white/95 backdrop-blur-md px-5 lg:px-7 py-2.5 rounded-full shadow-[0_10px_35px_rgba(22,43,58,0.1)] border border-[#162B3A]/8 transition-all duration-300 absolute left-1/2 -translate-x-1/2 ${
+          className={`pointer-events-auto hidden xl:flex items-center gap-4 md:gap-5 lg:gap-7 bg-white/95 backdrop-blur-md px-5 lg:px-7 py-2.5 rounded-full shadow-[0_10px_35px_rgba(22,43,58,0.1)] border border-[#162B3A]/8 transition-all duration-300 absolute left-1/2 -translate-x-1/2 ${
             scrolled ? "shadow-[0_14px_40px_rgba(22,43,58,0.14)] py-2 scale-[0.98]" : ""
           }`}
         >
@@ -174,7 +174,7 @@ export default function Header() {
         </nav>
 
         {/* ─── MOBILE HAMBURGER TOGGLE (RIGHT SIDE ON MOBILE) ─── */}
-        <div className="md:hidden pointer-events-auto">
+        <div className="xl:hidden pointer-events-auto">
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -219,7 +219,7 @@ export default function Header() {
             initial="closed"
             animate="open"
             exit="closed"
-            className="fixed inset-0 bg-[#FAF4E7]/98 backdrop-blur-2xl z-40 md:hidden flex flex-col justify-between px-7 sm:px-10 pt-28 pb-8 overflow-y-auto"
+            className="fixed inset-0 bg-[#FAF4E7]/98 backdrop-blur-2xl z-40 xl:hidden flex flex-col justify-between px-7 sm:px-10 pt-28 pb-8 overflow-y-auto"
           >
             {/* Subtle decorative background watermark */}
             <div className="absolute -bottom-6 -right-6 text-[180px] font-black text-[#DB3E59]/5 select-none pointer-events-none leading-none tracking-tighter">
