@@ -132,7 +132,7 @@ export default function OurStoryClient() {
                 <span className="text-[10px] sm:text-xs font-bold text-[#162B3A] uppercase mt-0.5 tracking-wider">ORIGIN</span>
               </div>
               <div className="flex flex-col items-center text-center">
-                <span className="text-xl sm:text-2xl font-black text-[#162B3A] uppercase">5 YEARS</span>
+                <span className="text-xl sm:text-2xl font-black text-[#162B3A] uppercase whitespace-nowrap">5 YEARS</span>
                 <span className="text-[10px] sm:text-xs font-bold text-[#162B3A] uppercase mt-0.5 tracking-wider">MASTERY</span>
               </div>
               <div className="flex flex-col items-center text-center">
