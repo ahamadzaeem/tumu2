@@ -463,6 +463,28 @@ export default function AdminPage() {
         `${locationForm.name} ${locationForm.address} ${locationForm.city}`
       )}`;
 
+    let latitude = locationForm.latitude;
+    let longitude = locationForm.longitude;
+
+    if (mapUrl && (!latitude || !longitude)) {
+      const directMatch = mapUrl.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || mapUrl.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+      if (directMatch) {
+        latitude = parseFloat(directMatch[1]);
+        longitude = parseFloat(directMatch[2]);
+      } else if (mapUrl.includes("goo.gl") || mapUrl.includes("maps.app.goo.gl")) {
+        try {
+          const res = await fetch(`/api/resolve-map?url=${encodeURIComponent(mapUrl)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.latitude && data.longitude) {
+              latitude = data.latitude;
+              longitude = data.longitude;
+            }
+          }
+        } catch {}
+      }
+    }
+
     const finalLoc: StoreLocation = {
       id: editingLocation ? editingLocation.id : locationForm.id || "loc_" + Date.now(),
       name: locationForm.name || "Untitled Store",
@@ -472,6 +494,8 @@ export default function AdminPage() {
       phone: locationForm.phone || "",
       opening_hours: locationForm.opening_hours || "Daily: 10:00 AM – Midnight",
       google_maps_url: mapUrl,
+      latitude,
+      longitude,
       status: (locationForm.status as any) || "Open Now",
       image: locationForm.image || "/images/tumu/formats/outlet_storefront.jpg",
       display_order: Number(locationForm.display_order) || 1,
