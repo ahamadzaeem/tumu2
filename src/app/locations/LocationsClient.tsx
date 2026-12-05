@@ -337,14 +337,20 @@ export default function LocationsClient() {
                 <iframe
                   key={activeLocation?.id || selectedCountry || "map"}
                   title={`Google Maps - ${activeLocation?.name || selectedCountry || "TUMU"}`}
-                  src={
-                    activeLocation?.map_embed_url ||
-                    `https://maps.google.com/maps?q=${encodeURIComponent(
-                      activeLocation
-                        ? `${activeLocation.name} ${activeLocation.address} ${activeLocation.country || selectedCountry}`
-                        : selectedCountry || "Dubai, UAE"
-                    )}&t=&z=${activeLocation ? 15 : 10}&ie=UTF8&iwloc=&output=embed`
-                  }
+                  src={(() => {
+                    if (activeLocation?.map_embed_url) return activeLocation.map_embed_url;
+                    if (activeLocation?.latitude && activeLocation?.longitude) {
+                      return `https://maps.google.com/maps?q=${activeLocation.latitude},${activeLocation.longitude}&z=15&output=embed`;
+                    }
+                    const coordMatch = activeLocation?.google_maps_url?.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+                    if (coordMatch) {
+                      return `https://maps.google.com/maps?q=${coordMatch[1]},${coordMatch[2]}&z=15&output=embed`;
+                    }
+                    const query = activeLocation
+                      ? `${activeLocation.name}, ${activeLocation.address}, ${activeLocation.city}, ${activeLocation.country || selectedCountry}`
+                      : selectedCountry || "India";
+                    return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${activeLocation ? 15 : 5}&output=embed`;
+                  })()}
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
