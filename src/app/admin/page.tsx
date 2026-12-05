@@ -466,8 +466,8 @@ export default function AdminPage() {
     const finalLoc: StoreLocation = {
       id: editingLocation ? editingLocation.id : locationForm.id || "loc_" + Date.now(),
       name: locationForm.name || "Untitled Store",
-      city: locationForm.city || "Dubai",
-      country: locationForm.country || "UAE",
+      city: locationForm.city || "Bengaluru",
+      country: locationForm.country || "India",
       address: locationForm.address || "",
       phone: locationForm.phone || "",
       opening_hours: locationForm.opening_hours || "Daily: 10:00 AM – Midnight",
