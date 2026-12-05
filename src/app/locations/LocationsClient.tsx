@@ -340,11 +340,11 @@ export default function LocationsClient() {
                   src={(() => {
                     if (activeLocation?.map_embed_url) return activeLocation.map_embed_url;
                     if (activeLocation?.latitude && activeLocation?.longitude) {
-                      return `https://maps.google.com/maps?q=${activeLocation.latitude},${activeLocation.longitude}&z=15&output=embed`;
+                      return `https://maps.google.com/maps?q=loc:${activeLocation.latitude},${activeLocation.longitude}&z=15&output=embed`;
                     }
                     const coordMatch = activeLocation?.google_maps_url?.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
                     if (coordMatch) {
-                      return `https://maps.google.com/maps?q=${coordMatch[1]},${coordMatch[2]}&z=15&output=embed`;
+                      return `https://maps.google.com/maps?q=loc:${coordMatch[1]},${coordMatch[2]}&z=15&output=embed`;
                     }
                     const query = activeLocation
                       ? `${activeLocation.name}, ${activeLocation.address}, ${activeLocation.city}, ${activeLocation.country || selectedCountry}`
