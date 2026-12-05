@@ -121,11 +121,18 @@ export default function LocationsClient() {
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
           <div className="absolute -top-16 -left-24 w-[280px] sm:w-[420px] lg:w-[540px] h-[90px] sm:h-[130px] lg:h-[160px] bg-[#DB3E59]/10 rounded-full rotate-[-22deg]" />
           <div className="absolute bottom-8 -left-16 w-[220px] sm:w-[340px] lg:w-[420px] h-[70px] sm:h-[100px] lg:h-[120px] bg-[#28B4AB]/10 rounded-full rotate-[18deg]" />
-          <div className="absolute top-[38%] left-[34%] w-[120px] sm:w-[180px] lg:w-[220px] h-[40px] sm:h-[56px] lg:h-[68px] bg-[#FDE67B]/25 rounded-full rotate-[-30deg]" />
           <div className="absolute -bottom-10 left-[40%] w-[200px] sm:w-[300px] lg:w-[380px] h-[60px] sm:h-[90px] lg:h-[110px] bg-[#DB3E59]/10 rounded-full rotate-[-16deg]" />
           <div className="absolute top-[10%] right-[30%] w-[100px] sm:w-[150px] lg:w-[180px] h-[34px] sm:h-[48px] lg:h-[56px] bg-[#28B4AB]/15 rounded-full rotate-[24deg]" />
           <div className="absolute -top-8 -right-20 w-[200px] sm:w-[320px] lg:w-[400px] h-[64px] sm:h-[96px] lg:h-[120px] bg-[#DB3E59]/10 rounded-full rotate-[20deg]" />
-          <div className="absolute bottom-[14%] right-[4%] w-[110px] sm:w-[160px] lg:w-[200px] h-[36px] sm:h-[50px] lg:h-[60px] bg-[#FDE67B]/30 rounded-full rotate-[-26deg]" />
+          <span className="hidden sm:block absolute right-[6%] top-[14%] text-[120px] lg:text-[180px] font-black text-[#162B3A]/[0.03] select-none leading-none">
+            ツム
+          </span>
+        </div>
+
+        {/* Brand Backdrop Elements (Responsive across Mobile, iPad, Desktop) */}
+        <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+          <div className="absolute -top-16 -left-24 w-[280px] sm:w-[420px] lg:w-[540px] h-[90px] sm:h-[130px] lg:h-[160px] bg-[#DB3E59]/10 rounded-full rotate-[-22deg]" />
+          <div className="absolute bottom-8 -left-16 w-[220px] sm:w-[340px] lg:w-[420px] h-[70px] sm:h-[100px] lg:h-[120px] bg-[#28B4AB]/10 rounded-full rotate-[18deg]" />
           <span className="hidden sm:block absolute right-[6%] top-[14%] text-[120px] lg:text-[180px] font-black text-[#162B3A]/[0.03] select-none leading-none">
             ツム
           </span>
